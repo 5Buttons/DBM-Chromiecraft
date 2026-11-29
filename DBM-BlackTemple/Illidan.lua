@@ -3,6 +3,7 @@ local L		= mod:GetLocalizedStrings()
 
 mod:SetRevision("20250317164800")
 mod:SetCreatureID(22917, 22997)
+mod:SetEncounterID(609)
 
 mod:SetModelID(21135)
 mod:SetUsedIcons(8)
