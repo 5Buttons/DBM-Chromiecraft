@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Supremus", "DBM-BlackTemple")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261030190000")
+mod:SetRevision("20261130120000")
 mod:SetCreatureID(22898)
 mod:SetEncounterID(602)
 mod:SetModelID(21145)
@@ -98,16 +98,20 @@ function mod:CHAT_MSG_RAID_BOSS_EMOTE(msg)
 			self:SetIcon(self.vb.lastTarget, 0)
 			self.vb.lastTarget = "None"
 		end
-	elseif msg == L.ChangeTarget or msg:find(L.ChangeTarget) then
-		if self:GetStage(1) then
-			self:SetStage(2)
-			warnPhase:Show(L.Kite)
-			timerPhase:Start(L.Tank)
-			if self:IsMelee() and not self:IsTrivial() then
-				specWarnFixate:Show()
-				specWarnFixate:Play("justrun")
-			end
+	elseif (msg == L.PhaseKite or msg:find(L.PhaseKite)) and self:GetStage(1) then
+		self:SetStage(2)
+		warnPhase:Show(L.Kite)
+		timerPhase:Start(L.Tank)
+		if self.vb.lastTarget ~= "None" then
+			self:SetIcon(self.vb.lastTarget, 0)
 		end
+		if self:IsMelee() and not self:IsTrivial() then
+			--Melee Dps Not technically fixated but melee should run out at start of kite phase in case chosen.
+			--Tank should run out because boss actually fixates tank for couple seconds before choosing new target.
+			specWarnFixate:Show()
+			specWarnFixate:Play("justrun")
+		end
+	elseif msg == L.ChangeTarget or msg:find(L.ChangeTarget) then
 		timerFixate:Start()
 		self:Unschedule(ScanTarget)
 		self:Schedule(0.5, ScanTarget, self)
