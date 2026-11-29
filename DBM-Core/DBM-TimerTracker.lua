@@ -727,7 +727,10 @@ function TT:FreeTimerTrackerTimer(timer)
 	timer.FadeBarOut:Stop()
 	timer.FadeBarIn:Stop()
 	timer.StartNumbers:Stop()
+	timer.StartGlowNumbers:Stop()
 	timer.GoTextureAnim:Stop()
+	timer.GoTextureGlowAnim:Stop()
+	timer.anchorCenter = false
 	timer.StatusBar:Hide()
 end
 
