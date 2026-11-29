@@ -3,7 +3,7 @@ local L		= mod:GetLocalizedStrings()
 
 mod.statTypes = "normal,normal25"
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261130120000")
 mod:SetCreatureID(28860)
 mod:SetEncounterID(742)
 
@@ -207,9 +207,10 @@ function mod:CHAT_MSG_RAID_BOSS_EMOTE(msg, mob)
         elseif mob == L.NameShadron then
             self:SendSync("ShadronPortal")
         end
-    elseif L.TenebronHatch and msg:find(L.TenebronHatch, 1, true) and self:AntiSpam(5, "TenebronHatch") then -- same emote is sent again 2s later (AC)
-        timerTenebronWhelps:Start(27)
-        warnTenebronWhelpsSoon:Schedule(23)
+    -- AC PR #28391: emote now only on egg spawn (2s after portal), eggs hatch 25s later
+    elseif L.TenebronHatch and msg:find(L.TenebronHatch, 1, true) and self:AntiSpam(5, "TenebronHatch") then
+        timerTenebronWhelps:Start(25)
+        warnTenebronWhelpsSoon:Schedule(21)
     end
 end
 
