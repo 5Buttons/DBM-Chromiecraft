@@ -136,6 +136,7 @@ L:SetGeneralLocalization({
 L:SetMiscLocalization({
 	DBM_PRINCE_YELL_P2		= "愚蠢的家伙！时间就是吞噬你躯体的烈焰！",
 	DBM_PRINCE_YELL_P3		= "我见过无数像你这样什么都不懂的原始人。",
+	DBM_PRINCE_YELL_P3_2	= "你如何抵挡这无坚不摧的力量？",
 	DBM_PRINCE_YELL_INF1	= "所有的世界都向我敞开大门！",
 	DBM_PRINCE_YELL_INF2	= "你面对的不仅仅是玛克扎尔，还有我所号令的军团！"
 })
