@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Malygos", "DBM-EyeOfEternity")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261130120000")
 mod:SetCreatureID(28859)
 
 mod:RegisterCombat("yell", L.YellPull)
@@ -13,7 +13,7 @@ mod:RegisterEvents(
 )
 
 mod:RegisterEventsInCombat(
-	"SPELL_AURA_APPLIED 60936 57407 56263 57429 57428 55853",
+	"SPELL_AURA_APPLIED 60936 57407 56263 57428 55853",
 	"SPELL_CAST_START 56505",
 	"SPELL_CAST_SUCCESS 56105 57430",
 	"CHAT_MSG_RAID_BOSS_EMOTE",
@@ -49,7 +49,7 @@ local timerIntermission			= mod:NewPhaseTimer(22)
 mod:AddTimerLine(DBM_CORE_L.SCENARIO_STAGE:format(3))
 local warnPhase3				= mod:NewPhaseAnnounce(3)
 local warnSurge					= mod:NewTargetAnnounce(60936, 3)
---local warnStaticField			= mod:NewTargetNoFilterAnnounce(57430, 3)
+local warnStaticField			= mod:NewTargetNoFilterAnnounce(57430, 3)
 
 local specWarnSurge				= mod:NewSpecialWarningDefensive(60936, nil, nil, nil, 1, 2)
 local specWarnP3SurgeOfPowerSoon= mod:NewSpecialWarningYou(60936, nil, nil, nil, 1, 2)
@@ -135,16 +135,6 @@ function mod:SPELL_AURA_APPLIED(args)
 				specWarnSurge:Play("defensive")
 			end
 		end
-	elseif args:IsSpellID(57429) then
-		if self:AntiSpam(11, 2) then
-        timerStaticFieldCD:Start()
-    end
-	local target = guids[args.destGUID]
-	if target == UnitName("player") and self:AntiSpam(3, 1) then
-        specWarnStaticField:Show()
-        specWarnStaticField:Play("runaway")
-        yellStaticField:Yell()
-		end
 	end
 end
 
@@ -167,26 +157,7 @@ function mod:SPELL_CAST_SUCCESS(args)
 	if self:GetCIDFromGUID(args.sourceGUID) == 28859 then
 		DBM:Debug("SCSuccess " .. spellId .. GetSpellLink(spellId) , 2)
 	end
---	if spellId == 56105 then
---		timerVortexCD:Start()
----		warnVortexSoon:Schedule(54)
---		warnVortex:Show()
---		timerVortex:Start()
-		-- Commenting this block out, since Sparks are fixed on a 30s interval... no need to correct anything on the fly
---		if timerSummonPowerSpark:GetTime() < 11 and timerSummonPowerSpark:IsStarted() then
---			timerSummonPowerSpark:Update(18, 30)
---		end
-	if spellId == 57430 then
-		--warnStaticField:Show()
-		timerStaticFieldCD:Start()
-	end
-end
-
-function mod:CHAT_MSG_MONSTER_YELL(msg)
-	--Secondary pull trigger
-	if (msg == L.YellPull or msg:find(L.YellPull)) and not self:IsInCombat() then
-		DBM:StartCombat(self, 0)
-	elseif msg == L.YellVortex or msg:find(L.YellVortex) then
+	if spellId == 56105 then -- Vortex
 		timerVortexCD:Start()
 		warnVortexSoon:Schedule(67)
 		warnVortex:Show()
@@ -198,6 +169,26 @@ function mod:CHAT_MSG_MONSTER_YELL(msg)
 			timerSummonPowerSpark:Stop()
 			timerSummonPowerSpark:Start(("v%.1f-%.1f"):format(newMin, newMax))
 		end
+	elseif spellId == 57430 then -- Static Field, destGUID is the drake (vehicle = raid pet)
+		timerStaticFieldCD:Start()
+		if not tableBuild then
+			buildGuidTable()
+		end
+		local target = guids[args.destGUID]
+		if target == UnitName("player") then
+			specWarnStaticField:Show()
+			specWarnStaticField:Play("runaway")
+			yellStaticField:Yell()
+		elseif target then
+			warnStaticField:Show(target)
+		end
+	end
+end
+
+function mod:CHAT_MSG_MONSTER_YELL(msg)
+	--Secondary pull trigger
+	if (msg == L.YellPull or msg:find(L.YellPull)) and not self:IsInCombat() then
+		DBM:StartCombat(self, 0)
 	elseif msg:sub(0, L.YellPhase2:len()) == L.YellPhase2 then
 		self:SendSync("Phase2")
 	elseif msg == L.YellBreath or msg:find(L.YellBreath) then
