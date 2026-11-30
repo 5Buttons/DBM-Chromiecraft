@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Malygos", "DBM-EyeOfEternity")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261130120000")
+mod:SetRevision("20261201120000")
 mod:SetCreatureID(28859)
 
 mod:RegisterCombat("yell", L.YellPull)
@@ -55,7 +55,7 @@ local specWarnSurge				= mod:NewSpecialWarningDefensive(60936, nil, nil, nil, 1,
 local specWarnP3SurgeOfPowerSoon= mod:NewSpecialWarningYou(60936, nil, nil, nil, 1, 2)
 local specWarnStaticField		= mod:NewSpecialWarningYou(57430, nil, nil, nil, 1, 2)
 --local specWarnStaticFieldNear	= mod:NewSpecialWarningClose(57430, nil, nil, nil, 1, 2)
-local yellStaticField			= mod:NewYellMe(57430, nil, false)
+local yellStaticField			= mod:NewYellMe(57430)
 
 local timerStaticFieldCD		= mod:NewCDTimer(12, 57430, nil, nil, nil, 3)
 
