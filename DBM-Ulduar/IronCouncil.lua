@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("IronCouncil", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261101183018")
+mod:SetRevision("20261130120000")
 mod:SetCreatureID(32867, 32927, 32857)
 mod:SetEncounterID(748)
 mod:SetUsedIcons(1, 2, 3, 4, 5, 6, 7, 8)
@@ -15,7 +15,6 @@ mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED_DOSE 61920",
 	"SPELL_AURA_REMOVED 64637 61888 63483 61915 61912 63494",
 	"UNIT_DIED",
-	"UNIT_SPELLCAST_SUCCEEDED",
 	"CHAT_MSG_MONSTER_YELL"
 )
 
@@ -48,7 +47,7 @@ mod:AddBoolOption("AlwaysWarnOnOverload", false, "announce", nil, nil, nil, 6348
 -- Runemaster Molgeim
 -- Lightning Blast ... don't know, maybe 63491
 mod:AddTimerLine(L.RunemasterMolgeim)
-local warnRuneofPower			= mod:NewSpellAnnounce(64320, 2)
+local warnRuneofPower			= mod:NewTargetNoFilterAnnounce(61973, 2)
 local warnRuneofDeathIn10Sec	= mod:NewSoonAnnounce(63490, 3)
 local warnRuneofDeath			= mod:NewSpellAnnounce(63490, 2)
 local warnShieldofRunes			= mod:NewSpellAnnounce(62274, 2)
@@ -60,7 +59,7 @@ local specWarnRuneofShields		= mod:NewSpecialWarningDispel(62274, "MagicDispelle
 local timerRuneofShieldsCD		= mod:NewCDTimer("v27-34", 62274, nil, nil, nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
 local timerRuneofDeath			= mod:NewCDTimer("v30-40", 63490, nil, nil, nil, 3)
 local timerRuneofPowerCast		= mod:NewCastTimer(1.5, 61973, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)
-local timerRuneofPowerCD		= mod:NewCDTimer(60, 61973, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)
+local timerRuneofPowerCD		= mod:NewCDTimer("v32-40", 61973, nil, nil, nil, 5, nil, DBM_COMMON_L.TANK_ICON)
 local timerRuneofSummoning		= mod:NewCDTimer("v30-45", 62273, nil, nil, nil, 1)
 
 -- Steelbreaker
@@ -97,7 +96,7 @@ end
 
 function mod:OnCombatStart(delay)
 	enrageTimer:Start(-delay)
-	timerRuneofPowerCD:Start(30-delay) -- 30s on AC
+	timerRuneofPowerCD:Start("v16-18") -- AC PR #28613: 16-18s, then 32-40s
 	timerOverloadCD:Start(-delay) -- 20-40s variance on AC
 	timerRuneofShieldsCD:Start(20-delay)
 	timerFusionPunchCD:Start(15-delay) -- 15s on AC
@@ -113,11 +112,6 @@ function mod:OnCombatEnd()
 		DBM.RangeCheck:Hide(true)	-- AC: force, else restoreRange left by SetBossRange re-shows the frame
 	end
 end
-
---[[function mod:RuneTarget(targetname) --no target indication on AC only UNIT_SPELLCAST_SUCCEEDED 
-	if not targetname then return end
-	warnRuneofPower:Show(targetname)
-	end]]
 
 local function warnStaticDisruptionTargets(self)
 	warnStaticDisruption:Show(table.concat(disruptTargets, "<, >"))
@@ -141,9 +135,10 @@ function mod:SPELL_CAST_START(args)
 	elseif spellId == 62273 then			-- Rune of Summoning
 		warnRuneofSummoning:Show()
 		timerRuneofSummoning:Start()
-	elseif spellId == 61973 then	-- Rune of Power (cast success not fired on Warmane, and not correct to check target after cast either)
-		self:BossTargetScanner(32927, "RuneTarget", 0.1, 16, true, true)--Scan only boss unitIDs, scan only hostile targets
+	elseif spellId == 61973 then	-- Rune of Power (cast since AC PR #28613), destName = boss it is cast on
+		warnRuneofPower:Show(args.destName)
 		timerRuneofPowerCast:Start()
+		timerRuneofPowerCD:Start()
 	end
 end
 
@@ -277,18 +272,5 @@ function mod:UNIT_DIED(args)
 		timerOverload:Cancel()
 		timerOverloadCD:Cancel()
 		timerLightningWhirl:Cancel()
-	end
-end
-
-function mod:UNIT_SPELLCAST_SUCCEEDED(_, spellName)
-	if spellName == GetSpellInfo(61973) then	-- Rune of Power
-		self:SendSync("RuneOfPower")
-	end
-end
-
-function mod:OnSync(msg)
-	if msg == "RuneOfPower" and self:IsInCombat() then
-		warnRuneofPower:Show()
-		timerRuneofPowerCD:Start()
 	end
 end
