@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Onyxia", "DBM-Onyxia")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261204120000")
 mod:SetCreatureID(10184)
 
 mod:RegisterCombat("combat")
@@ -29,7 +29,7 @@ mod:AddTimerLine(DBM_CORE_L.SCENARIO_STAGE:format(1)..": 100% – 65%")
 local warnPhase2Soon		= mod:NewPrePhaseAnnounce(2)
 local warnWingBuffet		= mod:NewSpellAnnounce(18500, 2, nil, "Tank")
 
-local timerNextFlameBreath	= mod:NewCDTimer(10, 18435, nil, "Tank", 2, 5, nil, nil, true) -- Breath she does on ground in frontal cone. AC: 10-20s
+local timerNextFlameBreath	= mod:NewVarTimer("v10-20", 18435, nil, "Tank", 2, 5, nil, nil, true) -- Breath she does on ground in frontal cone. AC: 10-20s, also 10-20s after landing
 
 -- Stage Two (65% – 40%)
 mod:AddTimerLine(DBM_CORE_L.SCENARIO_STAGE:format(2)..": 65% – 40%")
@@ -55,8 +55,11 @@ local warnPhase3			= mod:NewPhaseAnnounce(3)
 
 local specWarnBellowingRoar	= mod:NewSpecialWarningSpell(18431, nil, nil, nil, 2, 2)
 
+local timerNextBellowingRoar	= mod:NewVarTimer("v22-26", 18431, nil, nil, nil, 2) -- AC: cast on landing, then every 22-26s
+
 mod.vb.warned_preP2 = false
 mod.vb.warned_preP3 = false
+mod.vb.landed = false
 
 function mod:FireballTarget(targetname)
 	if not targetname then return end
@@ -70,7 +73,8 @@ function mod:OnCombatStart(delay)
 	self:SetStage(1)
 	self.vb.warned_preP2 = false
 	self.vb.warned_preP3 = false
-	timerNextFlameBreath:Start(10-delay) -- AC: 10-20s
+	self.vb.landed = false
+	timerNextFlameBreath:Start(("v%s-%s"):format(10-delay, 20-delay)) -- AC: 10-20s
 	timerAchieve:Start(-delay)
 	if self.Options.SoundWTF3 then
 		DBM:PlaySoundFile("Interface\\AddOns\\DBM-Onyxia\\sounds\\dps-very-very-slowly.ogg")
@@ -93,6 +97,12 @@ function mod:SPELL_CAST_START(args)
 	elseif spellId == 18431 then
 		specWarnBellowingRoar:Show()
 		specWarnBellowingRoar:Play("fearsoon")
+		timerNextBellowingRoar:Start()
+		-- AC: the first Roar marks her attack start after landing; ground abilities restart from there
+		if not self.vb.landed then
+			self.vb.landed = true
+			timerNextFlameBreath:Start()
+		end
 	elseif args:IsSpellID(18500, 69293) then -- Wing Buffet
 		warnWingBuffet:Show()
 	elseif args:IsSpellID(18392, 68926) then -- Fireball
