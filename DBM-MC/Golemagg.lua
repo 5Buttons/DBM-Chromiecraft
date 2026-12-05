@@ -1,8 +1,9 @@
 local mod	= DBM:NewMod("Golemagg", "DBM-MC", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261030120000")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(11988)--, 11672
+mod:SetEncounterID(670)
 
 mod:SetModelID(11986)
 mod:RegisterCombat("combat")

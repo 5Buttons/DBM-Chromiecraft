@@ -3,8 +3,9 @@ local L		= mod:GetLocalizedStrings()
 
 mod.statTypes = "normal,heroic"
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(16808)
+mod:SetEncounterID(1938)
 
 mod:SetModelID(19799)
 mod:SetModelOffset(-0.4, 0.1, -0.4)

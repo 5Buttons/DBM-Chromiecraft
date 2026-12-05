@@ -1,8 +1,9 @@
 local mod = DBM:NewMod(551, "DBM-Party-BC", 15, 254)
 local L = mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(20912)
+mod:SetEncounterID(1914)
 
 mod:SetModelID(19943)
 mod:SetModelScale(0.4)

@@ -1,8 +1,9 @@
 local mod = DBM:NewMod("Thekal", "DBM-ZG", 1)
 local L = mod:GetLocalizedStrings()
 
-mod:SetRevision("20261030120000")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(14509, 11348, 11347)
+mod:SetEncounterID(789)
 
 mod:SetBossHPInfoToHighest()
 mod:RegisterCombat("combat")

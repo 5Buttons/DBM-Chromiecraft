@@ -1,8 +1,9 @@
 local mod	= DBM:NewMod("Venoxis", "DBM-ZG", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20220518110528")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(14507)
+mod:SetEncounterID(784)
 
 
 

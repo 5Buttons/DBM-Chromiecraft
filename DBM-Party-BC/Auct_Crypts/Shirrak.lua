@@ -1,7 +1,8 @@
 local mod	= DBM:NewMod(523, "DBM-Party-BC", 7, 247)
 
-mod:SetRevision("20220518110528")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(18371)
+mod:SetEncounterID(1890)
 
 mod:SetModelID(18916)
 mod:RegisterCombat("combat")

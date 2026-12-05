@@ -1,8 +1,9 @@
 local mod	= DBM:NewMod("Jeklik", "DBM-ZG", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261030120000")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(14517)
+mod:SetEncounterID(785)
 
 mod:RegisterCombat("combat")
 

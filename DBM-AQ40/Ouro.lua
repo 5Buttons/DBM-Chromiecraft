@@ -1,8 +1,9 @@
 local mod	= DBM:NewMod("Ouro", "DBM-AQ40", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20220518110528")
+mod:SetRevision("20261205120000")
 mod:SetCreatureID(15517)
+mod:SetEncounterID(716)
 
 mod:SetModelID(15517)
 mod:RegisterCombat("combat")
