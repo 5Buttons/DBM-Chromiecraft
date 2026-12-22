@@ -5,7 +5,7 @@ local UnitExists, UnitGUID, UnitName = UnitExists, UnitGUID, UnitName
 local GetSpellInfo = GetSpellInfo
 local GetPlayerMapPosition, SetMapToCurrentZone = GetPlayerMapPosition, SetMapToCurrentZone
 
-mod:SetRevision("20261028211808")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(34796, 35144, 34799, 34797)
 mod:SetEncounterID(629)
 mod:SetUsedIcons(1, 2, 3, 4, 5, 6, 7, 8)
@@ -21,7 +21,7 @@ mod:RegisterEvents(
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 66313 66330 67647 67648 67649 66794 67644 67645 67646 66821 66818 66901 67615 67616 67617 66902 67627 67628 67629 66880 67606 67607 67608 66796 67632 67633 67634",
 	"SPELL_CAST_SUCCESS 66331 67477 67478 67479 67641 66883 67642 67643 66824 67612 67613 67614 66879 67624 67625 67626 66689 67650 67651 67652",
-	"SPELL_AURA_APPLIED 67477 66331 67478 67479 67657 66759 67658 67659 66823 67618 67619 67620 66869 66758 66636 68335",
+	"SPELL_AURA_APPLIED 67477 66331 67478 67479 67657 66759 67658 67659 66823 67618 67619 67620 66869 66758 66636 68335 66406",
 	"SPELL_AURA_APPLIED_DOSE 67477 66331 67478 67479 66636",
 	"SPELL_AURA_REMOVED 66869 66758",
 	"SPELL_DAMAGE 66320 67472 67473 67475 66317 66881 67638 67639 67640",
@@ -37,12 +37,13 @@ local acidmaw = L.Acidmaw
 local icehowl = L.Icehowl
 
 local GetTime = GetTime
-local introTime = 0 -- AC heroic: Dreadscale, Icehowl and enrage are timed from the Gormok intro yell
+local introTime = 0 -- AC: Gormok attacks 24.15s after the intro yell (12.8s summon + 11.35s walk); heroic Dreadscale, Icehowl and enrage are timed from his attack
+local GORMOK_ATTACK_DELAY = 24.15
 
 -- General
-local enrageTimer			= mod:NewBerserkTimer(520) -- AC heroic: 520s after Gormok intro yell
-local timerCombatStart		= mod:NewCombatTimer(23)
-local timerNextBoss			= mod:NewTimer(150, "TimerNextBoss", 2457, nil, nil, 1) -- AC heroic: 150s / 340s after Gormok intro yell
+local enrageTimer			= mod:NewBerserkTimer(520) -- AC heroic: 520s after Gormok attacks
+local timerCombatStart		= mod:NewCombatTimer(GORMOK_ATTACK_DELAY)
+local timerNextBoss			= mod:NewTimer(150, "TimerNextBoss", 2457, nil, nil, 1) -- AC heroic: 150s / 340s after Gormok attacks
 
 mod:AddRangeFrameOption("10")
 
@@ -58,9 +59,9 @@ local specWarnGTFO			= mod:NewSpecialWarningGTFO(66317, nil, nil, nil, 1, 8)
 local specWarnSilence		= mod:NewSpecialWarningSpell(66330, "SpellCaster")
 local specWarnStompPreWarn	= mod:NewSpecialWarningPreWarn(66330, "SpellCaster", 3, nil, nil, 1, 2)
 
-local timerNextStomp		= mod:NewCDTimer("v20-25", 66330, nil, nil, nil, 2, nil, DBM_COMMON_L.INTERRUPT_ICON, nil, mod:IsSpellCaster() and 3 or nil, 3) --AC 20-25s
-local timerImpaleCD			= mod:NewCDTimer("v9-10", 66331, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON, true) -- AC: 9-10s
-local timerRisingAnger		= mod:NewCDTimer("v16-24", 66636, nil, nil, nil, 1, nil, nil, true) -- AC: 16-24s
+local timerNextStomp		= mod:NewCDTimer(21, 66330, nil, nil, nil, 2, nil, DBM_COMMON_L.INTERRUPT_ICON, nil, mod:IsSpellCaster() and 3 or nil, 3) -- AC: 16s, then 21s
+local timerImpaleCD			= mod:NewCDTimer(11, 66331, nil, "Tank|Healer", nil, 5, nil, DBM_COMMON_L.TANK_ICON, true) -- AC: 11s, then 11s (2.5s retries while disarmed)
+local timerRisingAnger		= mod:NewCDTimer(21, 66636, nil, nil, nil, 1, nil, nil, true) -- AC: Snobold jumps at 21s, then every 21s; Rising Anger when the 2.5s Jump to Hand ends
 
 local soundAuraMastery		= mod:NewSound(66330, "soundConcAuraMastery")
 
@@ -76,14 +77,14 @@ local specWarnBile			= mod:NewSpecialWarningYou(66869, nil, nil, nil, 1, 2)
 
 local timerSubmerge			= mod:NewCDTimer(45, 66948, nil, nil, nil, 6, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendBurrow.blp") --AC 45-50s, but no event at all, therefore no variance
 local timerEmerge			= mod:NewNextTimer(10, 66947, nil, nil, nil, 6, "Interface\\AddOns\\DBM-Core\\textures\\CryptFiendUnBurrow.blp")
-local timerSweepCD			= mod:NewCDTimer("v15-30", 66794, nil, "Melee", nil, 3, nil, nil, true) -- AC: 15-30s
+local timerSweepCD			= mod:NewCDTimer("v17-18", 66794, nil, "Melee", nil, 3, nil, nil, true) -- AC: 16-18s, then 17-18s
 local timerAcidicSpewCD		= mod:NewCDTimer(22, 66819, nil, "Tank", 2, 5, nil, DBM_COMMON_L.TANK_ICON, true) -- AC: 22s
 local timerMoltenSpewCD		= mod:NewCDTimer(22, 66820, nil, "Tank", 2, 5, nil, DBM_COMMON_L.TANK_ICON, true) -- AC: 22s (25N AC [2026-10-28]) - 22.0
-local timerParalyticSprayCD	= mod:NewCDTimer(20, 66901, nil, nil, nil, 3, nil, nil, true) -- AC: 20s
-local timerBurningSprayCD	= mod:NewCDTimer(20, 66902, nil, nil, nil, 3, nil, nil, true) -- AC: 20s
+local timerParalyticSprayCD	= mod:NewCDTimer("v17-18", 66901, nil, nil, nil, 3, nil, nil, true) -- AC: 8-10s, then 17-18s
+local timerBurningSprayCD	= mod:NewCDTimer("v22-23", 66902, nil, nil, nil, 3, nil, nil, true) -- AC: 19-21s, then 22-23s
 local timerParalyticBiteCD	= mod:NewCDTimer(16, 66824, nil, "Melee", nil, 3, nil, nil, true) -- AC: 16s
 local timerBurningBiteCD	= mod:NewCDTimer(16, 66879, nil, "Melee", nil, 3, nil, nil, true) -- AC: 16s (25N AC [2026-10-28]) - 16.0, 16.0
-local timerSlimePoolCD		= mod:NewCDTimer(12, 66883, nil, "Melee", nil, 3)
+local timerSlimePoolCD		= mod:NewCDTimer(13, 66883, nil, "Melee", nil, 3) -- AC: 15-16s, then 13s
 
 mod:AddSetIconOption("SetIconOnBileTarget", 66869, false, 0, {1, 2, 3, 4, 5, 6, 7, 8})
 
@@ -153,20 +154,22 @@ function mod:OnCombatStart(delay)
 	self.vb.DreadscaleDead = false
 	self.vb.AcidmawDead = false
 	self:SetStage(1)
-	specWarnStompPreWarn:Schedule(12-delay)
+	-- AC puts the raid in combat when the gate opens, ~11s before Gormok attacks, so time everything from his attack
+	local sinceIntro = GetTime() - introTime
+	local offset = (introTime > 0 and sinceIntro < 60) and (GORMOK_ATTACK_DELAY - sinceIntro) or -delay -- fall back to pull delay if the yell was missed
+	specWarnStompPreWarn:Schedule(13+offset)
 	if self.Options.soundConcAuraMastery and isBuffOwner("player", 19746) then -- Concentration Aura Mastery by a Paladin will negate the interrupt effect of Staggering Stomp
-		soundAuraMastery:Schedule(12-delay, "Interface\\AddOns\\DBM-Core\\sounds\\PlayerAbilities\\AuraMastery.ogg")
+		soundAuraMastery:Schedule(13+offset, "Interface\\AddOns\\DBM-Core\\sounds\\PlayerAbilities\\AuraMastery.ogg")
 	else
-		specWarnStompPreWarn:ScheduleVoice(12-delay, "silencesoon")
+		specWarnStompPreWarn:ScheduleVoice(13+offset, "silencesoon")
 	end
 	if self:IsHeroic() then
-		local elapsed = introTime > 0 and GetTime() - introTime or delay
-		timerNextBoss:Start(150 - elapsed)
-		enrageTimer:Start(520 - elapsed)
+		timerNextBoss:Start(150+offset)
+		enrageTimer:Start(520+offset)
 	end
-	timerRisingAnger:Start("v18-26") -- REVIEW! AC: 16-24s plus Jump to Hand (10N AC [2026-10-11]) - 22.8
-	timerNextStomp:Start(15-delay)
-	timerImpaleCD:Start(9.8-delay) -- (10N AC [2026-10-11]) - 9.8
+	timerRisingAnger:Start(23.5+offset) -- AC: Snobold jumps at 21s, Rising Anger 2.5s later
+	timerNextStomp:Start(16+offset)
+	timerImpaleCD:Start(11+offset)
 	updateHealthFrame(1)
 end
 
@@ -182,22 +185,22 @@ function mod:WormsEmerge()
 	timerSubmerge:Start()
 	if not self.vb.AcidmawDead then
 		if self.vb.DreadscaleActive then
-			timerSweepCD:Start()
-			timerParalyticSprayCD:Start(10)
+			timerSweepCD:Start("v16-18")
+			timerParalyticSprayCD:Start("v8-10")
 		else
-			timerSlimePoolCD:Start(14.5)
+			timerSlimePoolCD:Start("v15-16")
 			timerParalyticBiteCD:Start(6)
 			timerAcidicSpewCD:Start(11)
 		end
 	end
 	if not self.vb.DreadscaleDead then
 		if self.vb.DreadscaleActive then
-			timerSlimePoolCD:Start(14.5)
+			timerSlimePoolCD:Start("v15-16")
 			timerMoltenSpewCD:Start(11)
 			timerBurningBiteCD:Start(6)
 		else
-			timerSweepCD:Start()
-			timerBurningSprayCD:Start(15)
+			timerSweepCD:Start("v16-18")
+			timerBurningSprayCD:Start("v19-21")
 		end
 	end
 	self:ScheduleMethod(45, "WormsSubmerge")
@@ -236,11 +239,11 @@ function mod:SPELL_CAST_START(args)
 	elseif args:IsSpellID(66330, 67647, 67648, 67649) then		-- Staggering Stomp
 		timerNextStomp:Start()
 		specWarnSilence:Show()
-		specWarnStompPreWarn:Schedule(17) -- prewarn 3 sec before next
+		specWarnStompPreWarn:Schedule(18) -- prewarn 3 sec before next
 		if self.Options.soundConcAuraMastery and isBuffOwner("player", 19746) then -- Concentration Aura Mastery by a Paladin will negate the interrupt effect of Staggering Stomp
-			soundAuraMastery:Schedule(17, "Interface\\AddOns\\DBM-Core\\sounds\\PlayerAbilities\\AuraMastery.ogg")
+			soundAuraMastery:Schedule(18, "Interface\\AddOns\\DBM-Core\\sounds\\PlayerAbilities\\AuraMastery.ogg")
 		else
-			specWarnStompPreWarn:ScheduleVoice(17, "silencesoon")
+			specWarnStompPreWarn:ScheduleVoice(18, "silencesoon")
 		end
 	elseif args:IsSpellID(66880, 67606, 67607, 67608) then		-- Acid Spit
 		self:WormsCheckEmerge(true)
@@ -307,10 +310,12 @@ function mod:SPELL_AURA_APPLIED(args)
 		end
 	elseif spellId == 66758 then	-- Staggered Daze
 		timerStaggeredDaze:Start()
-		timerNextCrash:Start("v47-67") -- AC: Jump to middle 30-50s after trample, delayed by 15s stun, Massive Crash ~2.3s later
-	elseif spellId == 66636 then	-- Rising Anger
-		WarningSnobold:Show(args.destName)
+		timerBreathCD:Start("v15-16") -- AC: abilities are rescheduled as the 15s stun fades
+		timerNextCrash:Start("v46.2-49.2") -- AC: Jump to middle 44-47s after the wall crash, Massive Crash ~2.2s later
+	elseif spellId == 66636 then	-- Rising Anger (on Gormok)
 		timerRisingAnger:Start()
+	elseif spellId == 66406 then	-- Snobolled!, on the player carrying the Snobold
+		WarningSnobold:Show(args.destName)
 	elseif spellId == 68335 then	-- Enrage
 		warnEnrageWorm:Show()
 	end
@@ -329,7 +334,6 @@ function mod:SPELL_AURA_APPLIED_DOSE(args)
 		end
 	elseif args.spellId == 66636 then	-- Rising Anger
 		local amount = args.amount or 1
-		WarningSnobold:Show(args.destName)
 		timerRisingAnger:Start()
 		if amount >= 4 then
 			specWarnAnger3:Show(amount)
@@ -344,8 +348,6 @@ function mod:SPELL_AURA_REMOVED(args)
 		if self.Options.SetIconOnBileTarget then
 			self:SetIcon(args.destName, 0)
 		end
-	elseif spellId == 66758 then -- Staggered Daze
-		timerBreathCD:Start("v5-8") -- AC: 5-8s after trample, delayed by the 15s stun
 	end
 end
 
@@ -396,11 +398,11 @@ function mod:CHAT_MSG_MONSTER_YELL(msg)
 	elseif msg == L.Phase2 or msg:find(L.Phase2) then
 		self:SetStage(2)
 		self.vb.WormsSynced = false
-		self:ScheduleMethod(17, "WormsEmerge")
-		timerCombatStart:Start(17) -- (10N AC [2026-10-11]) - Acidmaw Emerge 18.0, Dreadscale first melee 16.7
+		self:ScheduleMethod(14.8, "WormsEmerge")
+		timerCombatStart:Start(14.8) -- AC: Acidmaw and Dreadscale attack 14.8s after the yell
 		timerNextBoss:Cancel()
 		if self:IsHeroic() and introTime > 0 then
-			timerNextBoss:Start(340 - (GetTime() - introTime))
+			timerNextBoss:Start(340 + GORMOK_ATTACK_DELAY - (GetTime() - introTime))
 		end
 		updateHealthFrame(2)
 		if self.Options.RangeFrame then
@@ -409,11 +411,11 @@ function mod:CHAT_MSG_MONSTER_YELL(msg)
 	elseif msg == L.Phase3 or msg:find(L.Phase3) then
 		updateHealthFrame(3)
 		self:SetStage(3)
-		timerBreathCD:Start("v30-33") -- AC: engage 13s after yell, Arctic Breath 17-20s after engage
-		timerNextCrash:Start(50.2) -- AC: engage 13s after yell, Jump to middle 35s after engage, Massive Crash ~2.2s later
+		timerBreathCD:Start("v28.3-31.3") -- AC: engage 11.3s after yell, Arctic Breath 17-20s after engage
+		timerNextCrash:Start(48.5) -- AC: engage 11.3s after yell, Jump to middle 35s after engage, Massive Crash ~2.2s later
 		self:UnscheduleMethod("WormsSubmerge")
 		self:UnscheduleMethod("WormsEmerge")
-		timerCombatStart:Start(13) -- AC: summon 3s after yell, attack 10s later
+		timerCombatStart:Start(11.3) -- AC: summoned at the yell, attacks 11.3s later
 		timerNextBoss:Cancel()
 		timerSubmerge:Cancel()
 		timerEmerge:Cancel()
