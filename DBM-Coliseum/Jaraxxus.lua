@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Jaraxxus", "DBM-Coliseum")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261028210000")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(34780)
 mod:SetEncounterID(633)
 --mod:SetMinCombatTime(30)
@@ -42,17 +42,17 @@ local specWarnFelInferno		= mod:NewSpecialWarningMove(66496, nil, nil, nil, 1, 2
 local SpecWarnFelFireball		= mod:NewSpecialWarningInterrupt(66532, "HasInterrupt", nil, 2, 1, 2)
 local SpecWarnFelFireballDispel	= mod:NewSpecialWarningDispel(66532, "RemoveMagic", nil, 2, 1, 2)
 
-local timerCombatStart			= mod:NewCombatTimer(76)--roleplay for first pull
+local timerCombatStart			= mod:NewCombatTimer(71.8)--roleplay for first pull. AC: 71.8s from FirstPull yell to attack
 local timerFlame				= mod:NewTargetTimer(8, 66197, nil, nil, nil, 3)
-local timerFlameCD				= mod:NewNextTimer(30, 66197, nil, nil, nil, 3)
-local timerNetherPowerCD		= mod:NewNextTimer("v25-45", 67009, nil, "MagicDispeller", nil, 5, nil, DBM_COMMON_L.MAGIC_ICON)
+local timerFlameCD				= mod:NewCDTimer("v30-39", 66197, nil, nil, nil, 3) -- AC: 11-29s, then 30-39s
+local timerNetherPowerCD		= mod:NewCDTimer("v42-52", 67009, nil, "MagicDispeller", nil, 5, nil, DBM_COMMON_L.MAGIC_ICON) -- AC: 13-26s, then 42-52s
 local timerFlesh				= mod:NewTargetTimer(12, 66237, nil, "Healer", 2, 5, nil, DBM_COMMON_L.HEALER_ICON)
-local timerFleshCD				= mod:NewCDTimer("v20-25", 66237, nil, "Healer", 2, 5, nil, DBM_COMMON_L.HEALER_ICON)
-local timerPortalCD				= mod:NewCDTimer(120, 66269, nil, nil, nil, 1, nil, nil, true)
+local timerFleshCD				= mod:NewCDTimer("v21-27", 66237, nil, "Healer", 2, 5, nil, DBM_COMMON_L.HEALER_ICON) -- AC: 16-19s, then 21-27s
+local timerPortalCD				= mod:NewCDTimer(120, 66269, nil, nil, nil, 1, nil, nil, true) -- AC: 20s, then Volcano and Portal alternate every 60s
 local timerVolcanoCD			= mod:NewCDTimer(120, 66258, nil, nil, nil, 1)
-local timerFelLightning			= mod:NewCDTimer("v10-15", 67031, nil, nil, nil, 3, nil, nil, true)
+local timerFelLightning			= mod:NewCDTimer("v11-19", 67031, nil, nil, nil, 3, nil, nil, true) -- AC: 6-8s, then 11-19s
 
-local enrageTimer				= mod:NewBerserkTimer(600) --no enrage on AC currently
+local enrageTimer				= mod:NewBerserkTimer(600) -- AC: 10min
 
 mod:AddSetIconOption("LegionFlameIcon", 66197, true, 0, {7})
 mod:AddSetIconOption("IncinerateFleshIcon", 66237, true, 0, {8})
@@ -73,10 +73,10 @@ function mod:OnCombatStart(delay)
 	warnPortalSoon:Schedule(17-delay)
 	timerVolcanoCD:Start(80-delay)
 	warnVolcanoSoon:Schedule(77-delay)
-	timerNetherPowerCD:Start()
-	timerFleshCD:Start("v24-26")
-	timerFlameCD:Start()
-	timerFelLightning:Start(-delay)
+	timerNetherPowerCD:Start("v13-26")
+	timerFleshCD:Start("v16-19")
+	timerFlameCD:Start("v11-29")
+	timerFelLightning:Start("v6-8")
 	enrageTimer:Start(-delay)
 end
 
@@ -149,20 +149,6 @@ function mod:SPELL_CAST_SUCCESS(args)
 		specWarnNetherPower:Show(args.sourceName)
 		specWarnNetherPower:Play("dispelboss")
 		timerNetherPowerCD:Start()
-		-- Nether Power delays all other boss events by 5s on AC
-		if timerPortalCD:GetRemaining() > 10 then -- soon warning not shown yet
-			self:Unschedule(warnPortalSoon.Show, warnPortalSoon)
-			warnPortalSoon:Schedule(timerPortalCD:GetRemaining() + 5 - 10)
-		end
-		if timerVolcanoCD:GetRemaining() > 10 then -- soon warning not shown yet
-			self:Unschedule(warnVolcanoSoon.Show, warnVolcanoSoon)
-			warnVolcanoSoon:Schedule(timerVolcanoCD:GetRemaining() + 5 - 10)
-		end
-		for _, timer in ipairs({timerPortalCD, timerVolcanoCD, timerFlameCD, timerFleshCD, timerFelLightning}) do
-			if timer:GetRemaining() > 0 then
-				timer:AddTime(5)
-			end
-		end
 	elseif args:IsSpellID(67901, 67902, 67903, 66258) then		-- Infernal Eruption
 		timerVolcanoCD:Start()
 		warnVolcanoSoon:Schedule(110)
