@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("ValkTwins", "DBM-Coliseum")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20250929220131")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(34497, 34496)
 mod:SetEncounterID(641)
 mod:SetMinCombatTime(30)
@@ -35,7 +35,7 @@ local specWarnPoweroftheTwins		= mod:NewSpecialWarningDefensive(65916, "Tank", n
 local specWarnEmpoweredDarkness		= mod:NewSpecialWarningYou(65724)--No voice ideas for this
 local specWarnEmpoweredLight		= mod:NewSpecialWarningYou(65748)--No voice ideas for this
 
-local timerCombatStart				= mod:NewCombatTimer(22)
+local timerCombatStart				= mod:NewCombatTimer(12.5) -- AC: 3 + 6.25 + 3.25s from ValksRP yell to attack
 local enrageTimer					= mod:NewBerserkTimer(360)
 local timerSpecial					= mod:NewTimer(45, "TimerSpecialSpell", "Interface\\Icons\\INV_Enchant_EssenceMagicLarge", nil, nil, 6)
 local timerHeal						= mod:NewCastTimer(15, 65875, nil, nil, nil, 4, nil, DBM_COMMON_L.INTERRUPT_ICON)
