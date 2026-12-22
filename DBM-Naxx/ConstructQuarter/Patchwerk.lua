@@ -1,11 +1,10 @@
 local mod	= DBM:NewMod("Patchwerk", "DBM-Naxx", 2)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20190417005949")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(16028)
-mod:SetEncounterID(1107)
-mod:RegisterCombat("combat_yell", L.yell1, L.yell2)
 mod:SetEncounterID(1118)
+mod:RegisterCombat("combat_yell", L.yell1, L.yell2)
 
 mod:RegisterEventsInCombat(
 	"SPELL_DAMAGE 28308 41926 59192",
