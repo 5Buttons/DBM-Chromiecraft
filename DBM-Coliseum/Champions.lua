@@ -3,7 +3,7 @@ local L		= mod:GetLocalizedStrings()
 
 local UnitGUID = UnitGUID
 
-mod:SetRevision("20250929220131")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(34458, 34451, 34459, 34448, 34449, 34445, 34456, 34447, 34441, 34454, 34444, 34455, 34450, 34453, 34461, 34460, 34469, 34467, 34468, 34471, 34465, 34466, 34473, 34472, 34470, 34463, 34474, 34475)
 mod:SetEncounterID(637)
 mod:SetMinSyncRevision(20220907000000)
@@ -128,8 +128,8 @@ local specWarnHeroism		= mod:NewSpecialWarningDispel(65983, "MagicDispeller", ni
 local timerBladestorm		= mod:NewBuffActiveTimer(8, 65947, nil, nil, nil, 2)
 local timerShadowstepCD		= mod:NewCDTimer(30, 66178, nil, nil, nil, 3) -- (25H Lordaeron 2022/09/03) - pull:25.7
 local timerBlindCD			= mod:NewCDTimer(120, 65960)
-local timerDeathgripCD		= mod:NewCDTimer(20.7, 66017, nil, nil, nil, 3) -- REVIEW! High variance (25H Lordaeron 2022/09/03 || 25H Lordaeron 2022/10/12) - pull:22.9, 31.5, 45.1, 34.9, 24.2, 21.9, 31.1, 61.4, 43.9, 21.5 || pull:62.4, 20.7, 21.3, 41.0
-local timerBladestormCD		= mod:NewCDTimer(90.1, 65947, nil, nil, nil, 2) -- (25H Lordaeron 2022/09/03) - pull:49.0, 90.1, 90.1
+local timerDeathgripCD		= mod:NewCDTimer(35, 66017, nil, nil, nil, 3) -- AC: 35s, retried every 5s while the target is not 12-30 yd away
+local timerBladestormCD		= mod:NewCDTimer(99, 65947, nil, nil, nil, 2) -- AC: Repeat 90s, then DelayEvents 9s also delays Bladestorm itself
 local timerFrostTrapCD		= mod:NewCDTimer(30, 65880) -- REVIEW! ~5s variance? (25H Lordaeron 2022/09/03 || 25H Lordaeron 2022/09/23-npc:34467 || 25N Lordaeron 2022/10/21-npc:34467) - pull:46.2, 31.8 || pull:22.7, 34.4, 31.6 || pull:47.3, 30.0, 31.8
 local timerDisengageCD		= mod:NewCDTimer(30, 65869) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:32.6, 40.4
 local timerPsychicScreamCD	= mod:NewCDTimer(30, 65543) -- variance (25H Lordaeron 2022/09/03) - pull:49.1, 30.0, 31.7, 30.1, 33.5, 31.3, 30.6, 44.0, 37.2, 31.0
@@ -138,8 +138,8 @@ local timerHoJCD			= mod:NewCDTimer(40, 66613) -- REVIEW! variance? (25H Lordaer
 local timerRepentanceCD		= mod:NewCDTimer(60, 66008)
 local timerHoPCD			= mod:NewCDTimer(300, 66009) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:32.5
 local timerSilenceCD		= mod:NewCDTimer(45, 65542)
-local timerHeroismCD		= mod:NewCDTimer(300, 65983)
-local timerBloodlustCD		= mod:NewCDTimer(300, 65980) -- REVIEW! variance? (25H Lordaeron 2022/09/03) - pull:26.9
+local timerHeroismCD		= mod:NewCDTimer(600, 65983) -- AC: 10min
+local timerBloodlustCD		= mod:NewCDTimer(600, 65980) -- AC: 10min
 
 function mod:SPELL_CAST_SUCCESS(args)
 	local spellId = args.spellId
@@ -184,7 +184,7 @@ function mod:SPELL_CAST_SUCCESS(args)
 		warnBladestorm:Show()
 		timerBladestorm:Start()
 		timerBladestormCD:Start()
-		preWarnBladestorm:Schedule(85.1)
+		preWarnBladestorm:Schedule(94)
 		elseif spellId == 65932 then							-- Retaliation
 		warnRetaliation:Show()
 	elseif spellId == 65931 then								-- Intimidating Shout
