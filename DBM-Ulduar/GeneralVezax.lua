@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("GeneralVezax", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20260926230131")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(33271)
 mod:SetEncounterID(755)
 mod:SetUsedIcons(7, 8)
@@ -71,7 +71,8 @@ local function saroniteVaporsSpawned(self)
 	warnSaroniteVapor:Show(self.vb.vaporsCount)
 	if self.vb.vaporsCount < 6 or self.vb.hardmodeLost then
 		timerSaroniteVapors:Start(30, self.vb.vaporsCount + 1)
-	else -- AC delays events on hard mode after vapor 6
+	else -- AC delays all events on hard mode after vapor 6, berserk included
+		timerEnrage:AddTime(12)
 		timerShadowCrashCD:AddTime(12)
 		timerMarkoftheFacelessCD:AddTime(12)
 		timerNextSurgeofDarkness:AddTime(12)
