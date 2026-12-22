@@ -186,6 +186,7 @@ L.PIZZA_ERROR_USAGE				= "Benutzung: /dbm [broadcast] timer <Sekunden> <Text>. <
 --L.MINIMAP_TOOLTIP_HEADER
 L.MINIMAP_TOOLTIP_FOOTER		= "Shift gedrückt halten und Ziehen zum Bewegen"
 
+L.RANGECHECK_BOSS_UNSUPPORTED = "Der Bossmodus unterstützt keine Reichweite von %s Metern. Unterstützt: %s."
 L.RANGECHECK_HEADER			= "Abstandscheck (%d yd)"
 L.RANGECHECK_SETRANGE		= "Abstand einstellen"
 L.RANGECHECK_SETTHRESHOLD	= "Spielerschwellwert"

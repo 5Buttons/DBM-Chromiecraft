@@ -215,6 +215,7 @@ L.PIZZA_ERROR_USAGE						= "Usage: /dbm [broadcast] timer <time> <text>"
 L.MINIMAP_TOOLTIP_HEADER				= L.DEADLY_BOSS_MODS --Technically redundant
 L.MINIMAP_TOOLTIP_FOOTER				= "Drag to move"
 
+L.RANGECHECK_BOSS_UNSUPPORTED = "Boss mode does not support a range of %s yd. Supported: %s."
 L.RANGECHECK_HEADER						= "Range Check (%d yd)"
 L.RANGECHECK_HEADERT					= "Range Check (%dy-%dP)"
 L.RANGECHECK_RHEADER					= "R-Range Check (%dy)"
@@ -565,6 +566,8 @@ L.AUTO_TIMER_OPTIONS = {
 	addscustom							= "Show timer for incoming adds (%ss)",
 	roleplay							= "Show timer for roleplay duration (%ss)"--This does need localizing though.
 }
+L.AUTO_TIMER_OPTIONS.cdcountnp			= L.AUTO_TIMER_OPTIONS.cdnpcount
+L.AUTO_TIMER_OPTIONS.nextcountnp		= L.AUTO_TIMER_OPTIONS.nextnpcount
 
 L.AUTO_ICONS_OPTION_TARGETS				= "Set icons on $spell:%s targets"--Usually used for player targets with no specific sorting
 L.AUTO_ICONS_OPTION_TARGETS_TANK_A		= "Set icons on $spell:%s targets with tank over melee over ranged priority and alphabetical fallback"

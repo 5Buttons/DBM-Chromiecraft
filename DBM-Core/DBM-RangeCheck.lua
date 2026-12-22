@@ -495,13 +495,24 @@ local HarmItems = { -- for BossMode, to avoid iterating thru pairs of lib harmRC
 	},
 }
 
+-- map data is the same for every unit within a frame (GetTime is constant per frame), so look it up once
+local cacheTime, restrictionsActive, mapX, mapY, playerX, playerY
 local function getUnitRange(unit)
-	local restrictionsActive = DBM:HasMapRestrictions()
+	local now = GetTime()
+	if now ~= cacheTime then
+		cacheTime = now
+		restrictionsActive = DBM:HasMapRestrictions()
+		if not restrictionsActive then
+			mapX, mapY = DBM:GetMapSize()
+			playerX, playerY = GetPlayerMapPosition("player")
+			if not mapX or not mapY or not playerX or not playerY or (playerX == 0 and playerY == 0) then
+				restrictionsActive = true
+			end
+		end
+	end
 	if not restrictionsActive and (UnitInRaid(unit) or UnitInParty(unit)) and UnitIsPlayer(unit) then
-		local mapX, mapY = DBM:GetMapSize()
-
-		local playerX, playerY = GetPlayerMapPosition("player")
 		local unitX, unitY = GetPlayerMapPosition(unit)
+		if not unitX or not unitY or (unitX == 0 and unitY == 0) then return LibRangeCheck:GetRange(unit) end
 		rangeX, rangeY = (unitX - playerX) * mapX, (unitY - playerY) * mapY
 		local range = (rangeX * rangeX + rangeY * rangeY) ^ 0.5
 
@@ -1349,8 +1360,15 @@ do
 		local r = tonumber(msg)
 		if not r then
 			DBM.RangeCheck:DisableBossMode()
-		else
+		elseif HarmItems[r] then
 			DBM.RangeCheck:SetBossRange(r, "target")
+		else
+			local supported = {}
+			for range in pairs(HarmItems) do
+				supported[#supported + 1] = range
+			end
+			table.sort(supported)
+			DBM:AddMsg(L.RANGECHECK_BOSS_UNSUPPORTED:format(r, table.concat(supported, ", ")))
 		end
 	end
 end

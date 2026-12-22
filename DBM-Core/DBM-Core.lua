@@ -828,7 +828,7 @@ do
 			-- Register valid units for retail-like mod:RegisterEvents("UNIT_SPELLCAST_START boss1")
 			mod.registeredUnitEvents = mod.registeredUnitEvents or {}
 			if next(uIds) then
-				registeredUnitEventIds[event] = (registeredUnitEventIds[event] or 0) + 1
+				registeredUnitEventIds[event] = (registeredUnitEventIds[event] or 0) + #uIds
 				mod.registeredUnitEvents[event] = uIds
 			end
 			unitMainFrame:RegisterEvent(event)
@@ -1056,7 +1056,7 @@ do
 						match = true
 					end
 				end
-				if #mods == 0 or (match and event:sub(0, 5) == "UNIT_" and event:sub(0, -10) ~= "_UNFILTERED" and event ~= "UNIT_DIED" and event ~= "UNIT_DESTROYED") then -- unit events have their own reference count
+				if #mods == 0 or (match and event:sub(0, 5) == "UNIT_" and event:sub(-11) ~= "_UNFILTERED" and event ~= "UNIT_DIED" and event ~= "UNIT_DESTROYED") then -- unit events have their own reference count
 					unregisterUEvent(self, event)
 				end
 				if #mods == 0 then
@@ -1122,7 +1122,7 @@ do
 							end
 						end
 					end
-					if #mods == 0 or (match and event:sub(0, 5) == "UNIT_" and event:sub(0, -10) ~= "_UNFILTERED" and event ~= "UNIT_DIED" and event ~= "UNIT_DESTROYED") then
+					if #mods == 0 or (match and event:sub(0, 5) == "UNIT_" and event:sub(-11) ~= "_UNFILTERED" and event ~= "UNIT_DIED" and event ~= "UNIT_DESTROYED") then
 						unregisterUEvent(self, event)
 						DBM:Debug("unregisterUEvent for unit event "..event.." unregistered", 3)
 					end
@@ -1648,6 +1648,18 @@ function DBM:ApplyProfile(name)
 	self:AddMsg(L.PROFILE_APPLIED:format(name))
 end
 
+function DBM:CopyProfileValue(t, seen)
+	if type(t) ~= "table" then return t end
+	seen = seen or {}
+	if seen[t] then return seen[t] end
+	local copy = {}
+	seen[t] = copy
+	for k, v in pairs(t) do
+		copy[k] = self:CopyProfileValue(v, seen)
+	end
+	return copy
+end
+
 function DBM:CopyProfile(name)
 	if not name or not DBM_AllSavedOptions[name] then
 		self:AddMsg(L.PROFILE_COPY_ERROR:format(name or CL.UNKNOWN))
@@ -1656,7 +1668,7 @@ function DBM:CopyProfile(name)
 		self:AddMsg(L.PROFILE_COPY_ERROR_SELF)
 		return
 	end
-	DBM_AllSavedOptions[usedProfile] = DBM_AllSavedOptions[name]
+	DBM_AllSavedOptions[usedProfile] = self:CopyProfileValue(DBM_AllSavedOptions[name])
 	self:AddDefaultOptions(DBM_AllSavedOptions[usedProfile], self.DefaultOptions)
 	self.Options = DBM_AllSavedOptions[usedProfile]
 	-- rearrange position
@@ -1983,7 +1995,7 @@ do
 				--Initiate backups that at least have latest version, in case the main elect doesn't have icons enabled
 				for i = 2, 3 do--Allow top 3 revisions in raid to set icons, instead of just top one
 					local electedBackup = iconSeter[i]
-					if updateNotificationDisplayed == 0 and electedBackup and playerName == electedBackup:sub(elected:find(" ") + 1) then
+					if updateNotificationDisplayed == 0 and electedBackup and playerName == electedBackup:sub(electedBackup:find(" ") + 1) then
 						private.enableIcons = true
 						DBM:Debug("You have been elected as one of 2 backup icon setters in raid that have assist/lead", 2)
 					end
@@ -2572,6 +2584,7 @@ function DBM:LoadAllModDefaultOption(modId)
 	local profileNum = playerLevel > 9 and DBM_UseDualProfile and currentSpecGroup or 0
 	-- prevent nil table error
 	if not _G[savedVarsName] then _G[savedVarsName] = {} end
+	if not _G[savedVarsName][fullname] then _G[savedVarsName][fullname] = {} end
 	for _, id in ipairs(self.ModLists[modId]) do
 		-- prevent nil table error
 		if not _G[savedVarsName][fullname][id] then _G[savedVarsName][fullname][id] = {} end
@@ -2670,15 +2683,14 @@ function DBM:CopyAllModOption(modId, sourceName, sourceProfile)
 			return
 		end
 		-- prevent nil table error
+		if not _G[savedVarsName][targetName] then _G[savedVarsName][targetName] = {} end
 		if not _G[savedVarsName][targetName][id] then _G[savedVarsName][targetName][id] = {} end
-		-- copy table
-		_G[savedVarsName][targetName][id][targetProfile] = {}--clear before copy
-		_G[savedVarsName][targetName][id][targetProfile] = _G[savedVarsName][sourceName][id][sourceProfile]
+		_G[savedVarsName][targetName][id][targetProfile] = self:CopyProfileValue(_G[savedVarsName][sourceName][id][sourceProfile])
 		--check new option
 		local mod = self:GetModByName(id)
 		for option, optionValue in pairs(mod.Options) do
 			if _G[savedVarsName][targetName][id][targetProfile][option] == nil then
-				_G[savedVarsName][targetName][id][targetProfile][option] = optionValue
+				_G[savedVarsName][targetName][id][targetProfile][option] = self:CopyProfileValue(optionValue)
 			end
 		end
 		-- apply to options table
@@ -2730,11 +2742,13 @@ function DBM:CopyAllModTypeOption(modId, sourceName, sourceProfile, Type)
 			return
 		end
 		-- prevent nil table error
+		if not _G[savedVarsName][targetName] then _G[savedVarsName][targetName] = {} end
 		if not _G[savedVarsName][targetName][id] then _G[savedVarsName][targetName][id] = {} end
+		if not _G[savedVarsName][targetName][id][targetProfile] then _G[savedVarsName][targetName][id][targetProfile] = {} end
 		-- copy table
 		for option, optionValue in pairs(_G[savedVarsName][sourceName][id][sourceProfile]) do
 			if option:find(Type) then
-				_G[savedVarsName][targetName][id][targetProfile][option] = optionValue
+				_G[savedVarsName][targetName][id][targetProfile][option] = self:CopyProfileValue(optionValue)
 			end
 		end
 		-- apply to options table
@@ -3024,7 +3038,7 @@ function DBM:UPDATE_BATTLEFIELD_STATUS(queueID)
 		if GetBattlefieldStatus(i) == "confirm" then
 			local timerEnabled = self.Options.ShowQueuePop and not self.Options.DontShowEventTimers
 			queuedBattlefield[i] = select(2, GetBattlefieldStatus(i))
-			local expiration = GetBattlefieldPortExpiration(queueID)
+			local expiration = GetBattlefieldPortExpiration(i)
 			local timerIcon = GetBattlefieldFaction("player") == "Alliance" and "Interface\\Icons\\INV_BannerPVP_02" or "Interface\\Icons\\INV_BannerPVP_01"
 			if timerEnabled then
 				DBT:CreateBar(expiration or 85, queuedBattlefield[i], timerIcon)
@@ -3404,7 +3418,7 @@ do
 		local ability = abilityName or CL.UNKNOWN
 		if mod and modvar and text and text ~= "" then
 			if DBM:AntiSpam(5, modvar) then--Don't allow calling same note more than once per 5 seconds
-				DBM:AddMsg(L.NOTE_SHARE_SUCCESS:format(sender, abilityName))
+				DBM:AddMsg(L.NOTE_SHARE_SUCCESS:format(sender, ability))
 				DBM:ShowNoteEditor(mod, modvar, ability, text, sender)
 			else
 				DBM:Debug(sender.." is attempting to send too many notes so notes are being throttled")
@@ -3480,12 +3494,13 @@ do
 			private.chatBubblesDisabled = true
 		end
 		if activated then
-			AddMsg(L.OVERRIDE_ACTIVATED)
+			AddMsg(DBM, L.OVERRIDE_ACTIVATED)
 		end
 	end
 
 	syncHandlers["DBMv4-IS"] = function(_, guid, ver, optionName)
-		DBM:Debug(("DBMv4-IS received %s %s %s"):format(guid, ver, optionName), 3)
+		if not guid or not optionName then return end
+		DBM:Debug(("DBMv4-IS received %s %s %s"):format(guid, tostring(ver), optionName), 3)
 		ver = tonumber(ver) or 0
 		if ver > (iconSetRevision[optionName] or 0) then--Save first synced version and person, ignore same version. refresh occurs only above version (fastest person)
 			iconSetRevision[optionName] = ver
@@ -3611,9 +3626,10 @@ do
 		end
 		--Abort if mapID filter is enabled and sender actually sent a mapID. if no mapID is sent, it's always passed through (IE BW pull timers)
 		if DBM.Options.DontShowPTNoID and senderMapID and tonumber(senderMapID) ~= LastInstanceMapID then return end
-		timer = tonumber(timer or 0)
+		timer = tonumber(timer)
+		if not timer or timer < 0 or timer ~= timer or timer == math.huge then return end
 		--We want to permit 0 itself, but block anything negative number or anything between 0 and 3
-		if (timer > 0 and timer < 3) or timer < 0 then
+		if timer > 0 and timer < 3 then
 			return
 		end
 		if timer == 0 or DBM:AntiSpam(1, "PT"..sender) then--prevent double pull timer from BW and other mods that are sending D4 and D5 at same time
@@ -3757,7 +3773,8 @@ do
 
 	syncHandlers["DBMv4-BT"] = function(sender, timer)
 		if DBM.Options.DontShowUserTimers then return end
-		timer = tonumber(timer or 0)
+		timer = tonumber(timer)
+		if not timer or timer < 0 or timer ~= timer or timer == math.huge then return end
 		if timer > 3600 then return end
 		if (DBM:GetRaidRank(sender) == 0 and IsInGroup()) or select(2, IsInInstance()) == "pvp" then
 			return
@@ -3769,7 +3786,8 @@ do
 
 	whisperSyncHandlers["DBMv4-BTR3"] = function(sender, timer)
 		if DBM.Options.DontShowUserTimers then return end
-		timer = tonumber(timer or 0)
+		timer = tonumber(timer)
+		if not timer or timer < 0 or timer ~= timer or timer == math.huge then return end
 		if timer > 3600 then return end
 		DBM:Unschedule(DBM.RequestTimers)--IF we got BTR3 sync, then we know immediately RequestTimers was successful, so abort others
 		if #inCombat >= 1 then return end
@@ -3895,7 +3913,7 @@ do
 			-- Use Retail "H" syncHandler instead
 			handleSync(nil, sender, "DBMv4-H")
 		else
-			DBM:Debug(("DBMv4-Ver received %s %s %s %s from %s"):format(revision, version, displayVersion, locale, sender), 3)
+			DBM:Debug(("DBMv4-Ver received %s %s %s %s from %s"):format(tostring(revision), tostring(version), tostring(displayVersion), tostring(locale), sender), 3)
 			-- Use Retail "V" syncHandler instead
 			handleSync(nil, sender, "DBMv4-V", revision, version, displayVersion, locale, iconEnabled, VPVersion)
 		end
@@ -4325,7 +4343,7 @@ do
 		if not ver or ver ~="8" then return end--Ignore old versions
 		if lastBossEngage[modId..realm] and (GetTime() - lastBossEngage[modId..realm] < 30) then return end--We recently got a sync about this boss on this realm, so do nothing.
 		lastBossEngage[modId..realm] = GetTime()
-		if realm == playerRealm and DBM.Options.WorldBossAlert and not mod.InCombat then
+		if realm == playerRealm and DBM.Options.WorldBossAlert and not DBM:InCombat() then
 			modId = tonumber(modId)--If it fails to convert into number, this makes it nil
 			local bossName = modId and DBM:GetModLocalization(modId).general.name or name or CL.UNKNOWN
 			DBM:AddMsg(L.WORLDBOSS_ENGAGED:format(bossName, floor(health), sender))
@@ -4336,7 +4354,7 @@ do
 		if not ver or ver ~="8" then return end--Ignore old versions
 		if lastBossDefeat[modId..realm] and (GetTime() - lastBossDefeat[modId..realm] < 30) then return end
 		lastBossDefeat[modId..realm] = GetTime()
-		if realm == playerRealm and DBM.Options.WorldBossAlert and not mod.InCombat then
+		if realm == playerRealm and DBM.Options.WorldBossAlert and not DBM:InCombat() then
 			modId = tonumber(modId)--If it fails to convert into number, this makes it nil
 			local bossName = modId and DBM:GetModLocalization(modId).general.name or name or CL.UNKNOWN
 			DBM:AddMsg(L.WORLDBOSS_DEFEATED:format(bossName, sender))
@@ -4377,7 +4395,7 @@ do
 		if not ver or ver ~="8" then return end--Ignore old versions
 		if lastBossDefeat[modId..realm] and (GetTime() - lastBossDefeat[modId..realm] < 30) then return end
 		lastBossDefeat[modId..realm] = GetTime()
-		if realm == playerRealm and DBM.Options.WorldBossAlert and not mod.InCombat then
+		if realm == playerRealm and DBM.Options.WorldBossAlert and not DBM:InCombat() then
 			local toonName = sender or CL.UNKNOWN
 			modId = tonumber(modId)--If it fails to convert into number, this makes it nil
 			local bossName = modId and DBM:GetModLocalization(modId).general.name or name or CL.UNKNOWN
@@ -4401,12 +4419,15 @@ do
 		end
 	end
 
-	whisperSyncHandlers["DBMv4-TimerInfo"] = function(sender, mod, timeLeft, totalTime, id, paused, ...)
+	whisperSyncHandlers["DBMv4-TimerInfo"] = function(sender, mod, timeLeft, totalTime, id, ...)
 		mod = DBM:GetModByName(mod or "")
 		timeLeft = tonumber(timeLeft or 0)
 		totalTime = tonumber(totalTime or 0)
+		-- the sent uId carries the timer args tab separated, so the paused flag is always the last field
+		local args = {...}
+		local paused = tremove(args) == "1"
 		if mod and timeLeft and timeLeft > 0 and totalTime and totalTime > 0 and id then
-			DBM:ReceiveTimerInfo(sender, mod, timeLeft, totalTime, id, paused and paused == "1" and true or false, ...)
+			DBM:ReceiveTimerInfo(sender, mod, timeLeft, totalTime, id, paused, unpack(args))
 		end
 	end
 
@@ -5175,9 +5196,10 @@ do
 				end
 			end
 			if savedDifficulty == "worldboss" and mod.WBEsync then
-				if lastBossEngage[modId..playerRealm] and (GetTime() - lastBossEngage[modId..playerRealm] < 30) then return end--Someone else synced in last 10 seconds so don't send out another sync to avoid needless sync spam.
-				lastBossEngage[modId..playerRealm] = GetTime()--Update last engage time, that way we ignore our own sync
-				SendWorldSync(self, "WBE", modId.."\t"..playerRealm.."\t"..startHp.."\t8\t"..name)
+				if not (lastBossEngage[modId..playerRealm] and (GetTime() - lastBossEngage[modId..playerRealm] < 30)) then--Someone else synced in last 30 seconds so don't send out another sync to avoid needless sync spam.
+					lastBossEngage[modId..playerRealm] = GetTime()--Update last engage time, that way we ignore our own sync
+					SendWorldSync(self, "WBE", modId.."\t"..playerRealm.."\t"..startHp.."\t8\t"..name)
+				end
 			end
 			if self.Options.FixCLEUOnCombatStart then
 				self:Schedule(0.5, CombatLogClearEntries) -- schedule prevents client crash with DBM:StartCombat function (tested on Leotheras)
@@ -5386,9 +5408,10 @@ do
 					BossBanner:OnEvent("BOSS_KILL", modId, encounterName) -- modId is mocked up as encounterID, encounterName is mocked up via mod translation table
 				end
 				if savedDifficulty == "worldboss" and mod.WBEsync then
-					if lastBossDefeat[modId..playerRealm] and (GetTime() - lastBossDefeat[modId..playerRealm] < 30) then return end--Someone else synced in last 10 seconds so don't send out another sync to avoid needless sync spam.
-					lastBossDefeat[modId..playerRealm] = GetTime()--Update last defeat time before we send it, so we don't handle our own sync
-					SendWorldSync(self, "WBD", modId.."\t"..playerRealm.."\t8\t"..name)
+					if not (lastBossDefeat[modId..playerRealm] and (GetTime() - lastBossDefeat[modId..playerRealm] < 30)) then--Someone else synced in last 30 seconds so don't send out another sync to avoid needless sync spam.
+						lastBossDefeat[modId..playerRealm] = GetTime()--Update last defeat time before we send it, so we don't handle our own sync
+						SendWorldSync(self, "WBD", modId.."\t"..playerRealm.."\t8\t"..name)
+					end
 				end
 				if self.Options.EventSoundVictory2 and self.Options.EventSoundVictory2 ~= "None" and self.Options.EventSoundVictory2 ~= "" then
 					if self.Options.EventSoundVictory2 == "Random" then
@@ -6908,7 +6931,7 @@ end
 function bossModPrototype:UnregisterOnUpdateHandler()
 	self.elapsed = nil
 	self.updateInterval = nil
-	twipe(private.updateFunctions)
+	private.updateFunctions[self] = nil
 end
 
 function bossModPrototype:SetStage(stage)
@@ -8505,7 +8528,7 @@ do
 		local catType = "announce"--Default to General announce
 		if not self.NoSortAnnounce then--ALL announce objects will be assigned "announce", usually for mods that sort by phase instead
 			--Change if Personal or Other
-			if announceType == "target" or self.announceType == "targetdistance" or announceType == "targetcount" or self.announceType == "targetcountdistance" or announceType == "stack" then
+			if announceType == "target" or announceType == "targetdistance" or announceType == "targetcount" or announceType == "targetcountdistance" or announceType == "stack" then
 				catType = "announceother"
 			end
 		end
@@ -9199,7 +9222,6 @@ do
 	local specInstructionalRemapTable = {
 		["dispel"] = "target",
 		["interrupt"] = "spell",
-		["interruptcount"] = "count",
 		["defensive"] = "spell",
 		["taunt"] = "target",
 		["soak"] = "spell",
@@ -9526,7 +9548,7 @@ do
 			--Instructional disabled, remap to a less instructional voice line
 			name = specInstructionalRemapVoiceTable[self.announceType]
 		end
-		if ((not self.option or self.mod.Options[self.option]) or always) and self.hasVoice <= SWFilterDisabled then
+		if ((not self.option or self.mod.Options[self.option]) or always) and (self.hasVoice or 0) <= SWFilterDisabled then
 			--Filter tank specific voice alerts for non tanks if tank filter enabled
 			--But still allow AlwaysPlayVoice to play as well.
 			if (name == "changemt" or name == "tauntboss") and DBM.Options.FilterTankSpec and not self.mod:IsTank() and not always then return end
@@ -10068,6 +10090,8 @@ do
 		["cdnp"] = "cdnp",
 		["cdpnp"] = "cdnp",
 		["nextnp"] = "cdnp",
+		["cdcountnp"] = "cdnp",
+		["nextcountnp"] = "cdnp",
 		["nextpnp"] = "cdnp",
 		["castpnp"] = "castnp",
 
@@ -10162,8 +10186,10 @@ do
 			if self.hasVariance then
 				hasVariance = self.hasVariance
 				maxTimer, minTimer = parseVarianceFromTimer(self.timerStringWithVariance) -- use highest possible value as the actual End timer
-				timerStringWithVariance = ("v%s-%s"):format(minTimer + timer, maxTimer + timer) -- rebuild timer string with delay applied
-				timer = (DBT.Options.VarianceEnabled and maxTimer or minTimer) + timer
+				minTimer, maxTimer = math.max(0, minTimer + timer), maxTimer + timer
+				timer = DBT.Options.VarianceEnabled and maxTimer or minTimer
+				if timer <= 0 then return end
+				timerStringWithVariance = ("v%s-%s"):format(minTimer, maxTimer)
 			end
 		end
 --		if DBM.Options.DebugMode and self.mod.id ~= "TestMod" then
@@ -10186,7 +10212,7 @@ do
 					guid = v--If found, guid will be passed in DBM_TimerStart callback
 				end
 				--Not most efficient way to do it, but since it's already being done for guid, it's best not to repeat the work
-				if isCountTimer and type(v) == "number" then
+				if (isCountTimer or self.type == "cdcountnp" or self.type == "nextcountnp") and type(v) == "number" then
 					timerCount = v
 				end
 			end
@@ -10450,7 +10476,7 @@ do
 					local countVoice = self.mod.Options[self.option .. "CVoice"] or 0
 					if (type(countVoice) == "string" or countVoice > 0) then--Unfading bar, start countdown
 						DBM:Unschedule(playCountSound, id)
-						playCountdown(id, bar.timer, countVoice, bar.countdownMax, bar.requiresCombat)--timerId, timer, voice, count
+						playCountdown(id, bar.timer, countVoice, bar.countdownMax, self.requiresCombat)--timerId, timer, voice, count
 						DBM:Debug("Re-enabling a countdown on bar ID: "..id.." after a SetFade disable call")
 					end
 				end
@@ -10590,7 +10616,7 @@ do
 	function timerPrototype:Time(...)
 		local id = self.id..pformat((("\t%s"):rep(select("#", ...))), ...)
 		local bar = DBT:GetBar(id)
-		return bar.totalTime or 0
+		return bar and bar.totalTime or 0
 	end
 
 	function timerPrototype:IsStarted(...)
@@ -10632,7 +10658,7 @@ do
 					DBM:Unschedule(playCountSound, id)
 					if not bar.fade then--Don't start countdown voice if it's faded bar
 						if newMinRemaining > 2 then
-							playCountdown(id, newMinRemaining, countVoice, bar.countdownMax, bar.requiresCombat)--timerId, timer, voice, count
+							playCountdown(id, newMinRemaining, countVoice, bar.countdownMax, self.requiresCombat)--timerId, timer, voice, count
 							DBM:Debug("Updating a countdown after a timer Update call for timer ID:"..id)
 						end
 					end
@@ -10664,7 +10690,7 @@ do
 						if (type(countVoice) == "string" or countVoice > 0) then
 							DBM:Unschedule(playCountSound, id)
 							if not bar.fade then--Don't start countdown voice if it's faded bar
-								playCountdown(id, newRemaining, countVoice, bar.countdownMax, bar.requiresCombat)--timerId, timer, voice, count
+								playCountdown(id, newRemaining, countVoice, bar.countdownMax, self.requiresCombat)--timerId, timer, voice, count
 								DBM:Debug("Updating a countdown after a timer AddTime call for timer ID:"..id)
 							end
 						end
@@ -10700,7 +10726,7 @@ do
 							if (type(countVoice) == "string" or countVoice > 0) then
 								if not bar.fade then--Don't start countdown voice if it's faded bar
 									if newRemaining > 2 then
-										playCountdown(id, newRemaining, countVoice, bar.countdownMax, bar.requiresCombat)--timerId, timer, voice, count
+										playCountdown(id, newRemaining, countVoice, bar.countdownMax, self.requiresCombat)--timerId, timer, voice, count
 										DBM:Debug("Updating a countdown after a timer RemoveTime call for timer ID:"..id)
 									end
 								end
@@ -10742,7 +10768,7 @@ do
 				if self.option and not bar.fade then
 					local countVoice = self.mod.Options[self.option .. "CVoice"] or 0
 					if (type(countVoice) == "string" or countVoice > 0) then
-						playCountdown(id, remaining, countVoice, bar.countdownMax, bar.requiresCombat)--timerId, timer, voice, count
+						playCountdown(id, remaining, countVoice, bar.countdownMax, self.requiresCombat)--timerId, timer, voice, count
 						DBM:Debug("Updating a countdown after a timer Resume call for timer ID:"..id)
 					end
 				end
@@ -10976,7 +11002,8 @@ do
 		elseif timerType == "cdspecial" or timerType == "cdcombo" or timerType == "nextspecial" or timerType == "nextcombo" or timerType == "stage" or timerType == "stagecount" or timerType == "stagecountcycle" or timerType == "intermission" or timerType == "intermissioncount" or timerType == "adds" or timerType == "addscustom" or timerType == "roleplay" or timerType == "combat" then--Timers without spellid, generic (do not add stagecontext here, it has spellname parsing)
 			self.localization.options[id] = L.AUTO_TIMER_OPTIONS[timerType]:format(timerStringVarianceGUI or timer)--Using more than 1 stage timer or more than 1 special timer will break this, fortunately you should NEVER use more than 1 of either in a mod
 		else
-			self.localization.options[id] = L.AUTO_TIMER_OPTIONS[timerType]:format(unparsedId, timerStringVarianceGUI or timer)
+			local optionType = timerType == "cdcountnp" and "cdnpcount" or timerType == "nextcountnp" and "nextnpcount" or timerType
+			self.localization.options[id] = L.AUTO_TIMER_OPTIONS[optionType]:format(unparsedId, timerStringVarianceGUI or timer)
 		end
 		return obj
 	end
@@ -11021,7 +11048,7 @@ do
 			timer = select(7, DBM:GetSpellInfo(spellId)) or 1000 -- GetSpellInfo takes YOUR spell haste into account...WTF?
 			local spellHaste = select(7, DBM:GetSpellInfo(53142)) / 10000 -- 53142 = Dalaran Portal, should have 10000 ms cast time
 			timer = timer / spellHaste -- calculate the real cast time of the spell...
-			return self:NewCastTimer(timer / 1000, spellId, ...)
+			return self:NewCastCountTimer(timer / 1000, spellId, ...)
 		end
 		return newTimer(self, "castcount", timer, ...)
 	end
