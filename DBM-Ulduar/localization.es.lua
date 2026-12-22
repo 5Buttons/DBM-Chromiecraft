@@ -235,7 +235,6 @@ L:SetTimerLocalization({
 L:SetOptionLocalization({
 	specWarnHardmode	= "Mostrar anuncio especial cuando el Modo difícil se ha activado",
 	TimerHardmode		= "Mostrar temporizador para el modo difícil",
-	AnnounceFails		= "Anunciar jugadores que reciban daño de $spell:62017 en el chat de banda (requiere líder o ayudante)"
 })
 
 L:SetMiscLocalization({
@@ -246,8 +245,6 @@ L:SetMiscLocalization({
 --	YellHardModeActive	= "¡Imposible! ¡Señor Thorim, daré a sus enemigos una muerte glacial!", -- esMX
 	YellHardModeFailed	= "Esos patéticos mortales son inofensivos, no están a mi altura. ¡Deshazte de ellos!", -- esES
 --	YellHardModeFailed	= "Estos patéticos mortales son inofensivos, por debajo de mi casta. ¡Deshazte de ellos!", -- esMX
-	ChargeOn			= "Carga relámpago: %s",
-	Charge				= "Fallos en Carga relámpago (en este intento): %s"
 })
 
 -------------

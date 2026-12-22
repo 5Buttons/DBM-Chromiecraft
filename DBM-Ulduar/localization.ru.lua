@@ -243,7 +243,6 @@ L:SetTimerLocalization({
 L:SetOptionLocalization({
 	specWarnHardmode	= "Спецпредупреждение о включении режима Сложный режим",
 	TimerHardmode		= "Отсчет времени для сложного режима",
-	AnnounceFails		= "Объявлять игроков, попавших под $spell:62017, в рейд-чат<br/>(требуются права лидера или помощника)"
 })
 
 L:SetMiscLocalization({
@@ -252,8 +251,6 @@ L:SetMiscLocalization({
 	YellKill				= "Придержите мечи! Я сдаюсь.",
 	YellHardModeActive		= "Это невозможно! Торим, не сомневайся – твоих врагов ждет ледяная смерть!",
 	YellHardModeFailed		= "Эти жалкие смертные мне не ровня! Уничтожьте их!",
-	ChargeOn				= "Разряд молнии: %s",
-	Charge					= "Попали под Разряд молнии (в этом бою): %s"
 })
 
 -------------

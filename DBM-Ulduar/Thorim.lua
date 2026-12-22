@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Thorim", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261222120000")
 mod:SetCreatureID(32865)
 mod:SetEncounterID(752)
 mod:SetUsedIcons(7)
@@ -50,7 +50,7 @@ local timerLightningCharge			= mod:NewCDTimer(15, 62466, nil, nil, nil, 3) --15s
 local timerUnbalancingStrike		= mod:NewCDTimer(20, 62130, nil, "Tank", nil, 5, nil, DBM_COMMON_L.TANK_ICON) --20s on AC
 local timerChainLightning			= mod:NewNextTimer(15, 64390) --15s on AC
 
-mod:AddBoolOption("AnnounceFails", false, "announce", nil, nil, nil, 62466)
+mod:AddBoolOption("AnnounceFails", false, "announce", nil, nil, nil, 62017)
 
 -- Hard Mode
 mod:AddTimerLine(DBM_COMMON_L.HEROIC_ICON..DBM_CORE_L.HARD_MODE)
@@ -83,26 +83,9 @@ function mod:OnCombatStart()
 	nextNovaStart, volleyDelayed = 0, false
 end
 
-local sortedFailsC = {}
-local function sortFails1C(e1, e2)
-	return (lastcharge[e1] or 0) > (lastcharge[e2] or 0)
-end
-
 function mod:OnCombatEnd()
 	if self.Options.RangeFrame then
 		DBM.RangeCheck:Hide()
-	end
-	if self.Options.AnnounceFails and DBM:GetRaidRank() >= 1 then
-		local lcharge = ""
-		for k, _ in pairs(lastcharge) do
-			table.insert(sortedFailsC, k)
-		end
-		table.sort(sortedFailsC, sortFails1C)
-		for _, v in ipairs(sortedFailsC) do
-			lcharge = lcharge.." "..v.."("..(lastcharge[v] or "")..")"
-		end
-		SendChatMessage(L.Charge:format(lcharge), "RAID")
-		table.wipe(sortedFailsC)
 	end
 end
 
@@ -182,7 +165,7 @@ function mod:SPELL_AURA_APPLIED_DOSE(args)
 	end
 end
 
-function mod:SPELL_DAMAGE(_, _, _, _, destName, destFlags, spellId)
+function mod:SPELL_DAMAGE(_, _, _, _, _, destFlags, spellId)
 	if spellId == 62017 then -- Lightning Shock
 		if bit.band(destFlags, COMBATLOG_OBJECT_AFFILIATION_MINE) ~= 0
 		and bit.band(destFlags, COMBATLOG_OBJECT_TYPE_PLAYER) ~= 0
@@ -190,9 +173,6 @@ function mod:SPELL_DAMAGE(_, _, _, _, destName, destFlags, spellId)
 			specWarnLightningShock:Show()
 			specWarnLightningShock:Play("runaway")
 		end
-	elseif spellId == 62466 and self.Options.AnnounceFails and DBM:GetRaidRank() >= 1 and DBM:GetRaidUnitId(destName) ~= "none" and destName then
-		lastcharge[destName] = (lastcharge[destName] or 0) + 1
-		SendChatMessage(L.ChargeOn:format(destName), "RAID")
 	end
 end
 

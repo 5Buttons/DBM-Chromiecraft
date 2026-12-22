@@ -250,7 +250,6 @@ L:SetTimerLocalization({
 L:SetOptionLocalization({
 	specWarnHardmode	= "Show special announce when Hard mode has activated",
 	TimerHardmode		= "Show timer for hard mode",
-	AnnounceFails		= "Post player fails for $spell:62017 to raid chat<br/>(requires announce to be enabled and leader/promoted status)"
 })
 
 L:SetMiscLocalization({
@@ -259,8 +258,6 @@ L:SetMiscLocalization({
 	YellKill			= "Stay your arms! I yield!",
 	YellHardModeActive	= "Impossible!  Lord Thorim, I will bring your foes a frigid death!",
 	YellHardModeFailed	= "These pathetic mortals are harmless, beneath my station.  Dispose of them!",
-	ChargeOn			= "Lightning Charge: %s",
-	Charge				= "Lightning Charge fails (this try): %s"
 })
 
 -------------

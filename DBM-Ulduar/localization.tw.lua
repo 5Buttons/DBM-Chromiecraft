@@ -230,7 +230,6 @@ L:SetTimerLocalization({
 L:SetOptionLocalization({
 	specWarnHardmode	= "特別提示：困難模式",
 	TimerHardmode		= "為困難模式顯示計時器",
-	AnnounceFails		= "公佈中了閃電充能的玩家到團隊頻道<br/>(需要團隊隊長或助理權限)"
 })
 
 L:SetMiscLocalization({
@@ -239,8 +238,6 @@ L:SetMiscLocalization({
 	YellKill			= "住手!我認輸了!",
 	YellHardModeActive	= "不可能!索林姆王，我將讓你的仇敵們在嚴寒之中死去!",
 	YellHardModeFailed	= "這些可悲的凡人根本毫無威脅，不在我的考量之中。解決他們!",
-	ChargeOn			= "閃電充能: %s",
-	Charge				= "中了閃電充能 (這一次): %s"
 })
 
 -------------

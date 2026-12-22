@@ -231,7 +231,6 @@ L:SetTimerLocalization({
 L:SetOptionLocalization({
 	specWarnHardmode	= "Spezialwarnung, wenn der Schwerer Modus aktiviert ist",
 	TimerHardmode		= "Zeige Timer für Hard Mode",
-	AnnounceFails		= "Verkünde Spieler im Schlachtzugchat, die bei $spell:62466 scheitern (benötigt aktivierte Mitteilungen und Leiter-/Assistentenstatus)"
 })
 
 L:SetMiscLocalization({
@@ -240,8 +239,6 @@ L:SetMiscLocalization({
 	YellKill			= "Senkt Eure Waffen! Ich ergebe mich!",
 	YellHardModeActive	= "Unmöglich! Lord Thorim, ich werde Euren Feinden einen kalten Tod bescheren!",
 	YellHardModeFailed	= "Diese armseligen Sterblichen sind harmlos, unter meiner Würde. Entfernt sie!",
-	ChargeOn			= "Blitzladung: %s",
-	Charge				= "Fehler bei Blitzladung (dieser Versuch): %s"
 })
 
 -------------
