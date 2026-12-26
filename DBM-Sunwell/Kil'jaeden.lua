@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Kil", "DBM-Sunwell")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226023717")
 mod:SetCreatureID(25315, 25588)
 mod:SetEncounterID(729)
 mod:SetUsedIcons(4, 5, 6, 7, 8)
@@ -300,7 +300,7 @@ function mod:ArmageddonTarget(targetName) --only warns the first player targette
 	local myName = UnitName("player")
 	if targetName == myName then
 		specWarnArmaYou:Show()
-		specWarnArmaYou:Play("move")
+		specWarnArmaYou:Play("targetyou")
 		yellArmageddon:Yell()
 --	else
 --		warnArmageddon:Show(targetName)

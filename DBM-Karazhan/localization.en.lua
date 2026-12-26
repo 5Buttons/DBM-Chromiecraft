@@ -38,6 +38,14 @@ L:SetGeneralLocalization({
 	name = "Romulo and Julianne"
 })
 
+L:SetTimerLocalization({
+	TimerSimulKill = "Resurrection"
+})
+
+L:SetOptionLocalization({
+	TimerSimulKill = "Show timer for Romulo and Julianne resurrection"
+})
+
 L:SetMiscLocalization({
 	Event				= "Tonight... we explore a tale of forbidden love!",
 	RJ_Pull				= "What devil art thou, that dost torment me thus?",

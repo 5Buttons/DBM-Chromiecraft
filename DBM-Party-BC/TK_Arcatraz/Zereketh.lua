@@ -1,7 +1,7 @@
 local mod = DBM:NewMod(548, "DBM-Party-BC", 15, 254)
 local L = mod:GetLocalizedStrings()
 
-mod:SetRevision("20261205120000")
+mod:SetRevision("20261226023140")
 mod:SetCreatureID(20870)
 mod:SetEncounterID(1916)
 
@@ -12,7 +12,9 @@ mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 36127 39005",
 	"SPELL_CAST_SUCCESS 36119 30533",
 	"SPELL_AURA_APPLIED 39367 36123",
-	"SPELL_AURA_REMOVED 39367 36123"
+	"SPELL_AURA_REMOVED 39367 36123",
+	"SPELL_DAMAGE 36121 39004",
+	"SPELL_MISSED 36121 39004"
 )
 
 local warnVoid		= mod:NewSpellAnnounce(36119, 3)
