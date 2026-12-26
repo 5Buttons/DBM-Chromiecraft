@@ -46,5 +46,3 @@ Holidays\ApothecaryTrio.lua
 Holidays\Ahune.lua
 Holidays\CorenDirebrew.lua
 Holidays\HeadlessHorseman.lua
-
-WarmaneEvents\TowerDefense.lua
