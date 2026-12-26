@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Council", "DBM-BlackTemple")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226031500")
 mod:SetCreatureID(22949, 22950, 22951, 22952)
 mod:SetEncounterID(608)
 
@@ -11,8 +11,8 @@ mod:SetUsedIcons(1)
 mod:RegisterCombat("combat")
 
 mod:RegisterEventsInCombat(
-	"SPELL_CAST_START 41455 41472 41541 41481",
-	"SPELL_CAST_SUCCESS 41467 41541 41482 41476 41479",
+	"SPELL_CAST_START 41455 41467 41472 41541 41481",
+	"SPELL_CAST_SUCCESS 41541 41482 41476 41479",
 	"SPELL_AURA_APPLIED 41485 41481 41482 41541 41475 41452 41453 41450 41451",
 	"SPELL_AURA_REMOVED 41485"
 )
@@ -128,6 +128,8 @@ function mod:SPELL_CAST_START(args)
 	elseif args.spellId == 41472 then
 		timerWrathCD:Start() --new wrath timer
 ]]--too spammy, removed for now
+	elseif args.spellId == 41467 then--2s cast, AC schedules the next one from cast start
+		timerJudgeCD:Start()
 	elseif args.spellId == 41481 then
 		timerFlamestrikeCD:Start() --newly added CD timer
 	end
@@ -136,8 +138,6 @@ end
 function mod:SPELL_CAST_SUCCESS(args)
 	if args.spellId == 41541 then
 		timerConsecrationCD:Start() --newly added CD timer
-	elseif args.spellId == 41467 then
-		timerJudgeCD:Start() --newly added CD timer
 	elseif args.spellId == 41482 then
 		timerBlizzardCD:Start() --newly added CD timer
 	elseif args.spellId == 41476 then --newly added CD timer
