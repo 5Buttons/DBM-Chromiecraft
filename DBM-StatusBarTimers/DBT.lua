@@ -575,6 +575,7 @@ do
 		largeBarsAnchor:ClearAllPoints()
 		smallBarsAnchor:SetPoint(self.Options.TimerPoint, UIParent, self.Options.TimerPoint, self.Options.TimerX, self.Options.TimerY)
 		largeBarsAnchor:SetPoint(self.Options.HugeTimerPoint, UIParent, self.Options.HugeTimerPoint, self.Options.HugeTimerX, self.Options.HugeTimerY)
+		self:UpdateBars(true)
 		self:ApplyStyle()
 	end
 end
@@ -1107,8 +1108,8 @@ function barPrototype:Update(elapsed)
 	if not paused and ((barOptions.VarianceEnabled and timerLowestValueFromVariance or timerValue) <= enlargeTime) and not self.small and not isEnlarged and isMoving ~= "enlarge" and enlargeEnabled then
 		self:RemoveFromList()
 		self:Enlarge()
+		DBT:UpdateBars(true)
 	end
-	DBT:UpdateBars()
 end
 
 function barPrototype:RemoveFromList()
@@ -1126,6 +1127,7 @@ function barPrototype:Cancel()
 	self.dead = true
 	self.paused = nil
 	DBT.numBars = DBT.numBars - 1
+	DBT:UpdateBars(true)
 end
 
 function barPrototype:ApplyStyle()
