@@ -198,7 +198,7 @@ local UIParent = UIParent
 function DBT:AddDefaultOptions(t1, t2)
 	for i, v in pairs(t2) do
 		if t1[i] == nil then
-			t1[i] = v
+			t1[i] = DBM:CopyProfileValue(v)
 		elseif type(v) == "table" and type(t1[i]) == "table" then
 			self:AddDefaultOptions(t1[i], v)
 		end

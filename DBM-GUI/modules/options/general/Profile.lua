@@ -106,6 +106,10 @@ local localeTable = {
 }
 local importProfile = importExportProfilesArea:CreateButton(L.ButtonImportProfile, 120, 20, function()
 	DBM_GUI:CreateImportProfile(function(importTable)
+		if type(importTable.DBM) ~= "table" or type(importTable.DBT) ~= "table" or type(importTable.DBT.DBM) ~= "table" or type(importTable.minimap) ~= "table" then
+			DBM:AddMsg("Failed to deserialize") -- e.g. a boss mod profile pasted into the core import
+			return
+		end
 		local errors = {}
 		-- Check if voice pack missing
 		local activeVP = importTable.DBM.ChosenVoicePack2
