@@ -115,16 +115,11 @@ L.AdvancedAutologBosses				= "Enregistrement auto du combat contre un boss en ut
 --Auto Logging: Global filter Options
 L.Area_AutoLoggingFilters			= "Filtres d'enregistrement automatique"
 L.RecordOnlyBosses					= "N'enregistrer que les boss et exclure tous les trash. Utilisez '/dbm pull' avant les boss pour prendre en compte les potions (pre pot) &amp; ENCOUNTER_START"
-L.DoNotLogLFG						= "Ne pas enregistrer en LFG ou LFR (contenu en file d'attente)"
+L.DoNotLogLFG						= "Ne pas enregistrer en LFG (contenu en file d'attente)"
 --Auto Logging: Recorded Content types
 L.Area_AutoLoggingContent			= "Contenu d'enregistrement automatique"
-L.LogCurrentMythicRaids				= "Raids mythiques de niveau actuel"--Retail Only
-L.LogCurrentRaids					= "Raids non mythiques de niveau actuel (Héroïque, Normal et LFR si le filtre LFG/LFR est désactivé)"
-L.LogTWRaids						= "Raids des Marcheurs du temps ou de Chromie"--Retail Only
+L.LogCurrentRaids					= "Raids de niveau actuel"
 L.LogTrivialRaids					= "Raids triviaux (en dessous du niveau du personnage)"
-L.LogCurrentMPlus					= "Donjons M+ actuel"--Retail Only
-L.LogCurrentMythicZero				= "Donjons Mythique 0 actuel"--Retail Only
-L.LogTWDungeons						= "Donjons des Marcheurs du temps ou de Chromie"--Retail Only
 L.LogCurrentHeroic					= "Donjons héroïques de niveau actuel (Note : si vous faites de l'héroïque via la file d'attente et que vous voulez que ce soit enregistré, désactivez le filtre LFG)"
 L.LogCurrentNormal					= "Donjons normaux de niveau actuel (Remarque : si vous faites quelque chose d'héroïque via l'outil de recherche de raid et que vous souhaitez que cela soit enregistré, désactivez le filtre LFG)"
 L.LogTrivialDungeons				= "Donjons triviaux (en dessous du niveau du personnage)"
@@ -242,12 +237,10 @@ L.CombatMessages					= "Options des messages liés au combat"
 L.ShowEngageMessage					= "Afficher les messages de pull du boss dans la fenêtre de discussion"
 L.ShowDefeatMessage					= "Afficher les messages victoire/défaite dans la fenêtre de discussion"
 L.ShowGuildMessages					= "Afficher les messages pull/victoire/défaite pour les groupes de la guilde dans la fenêtre de discussion"
-L.ShowGuildMessagesPlus				= "Afficher aussi les messages pull/victoire/défaite pour les groupes Mythique+ de la guilde (requiert raid option)"
 
 L.Area_ChatAlerts					= "Options des alertes supplémentaires"
-L.RoleSpecAlert						= "Afficher une alerte lorsque vous rejoignez un raid et que votre préférence de butin ne correspond pas à votre spécialisation actuelle"
-L.CheckGear							= "Afficher une alerte d'équipement pendant le pull (quand votre ilvl équipé est beaucoup plus bas que votre ilvl global (40+) ou que votre arme principale n'est pas équipée)"
-L.WorldBossAlert					= "Afficher une alerte lorsqu'un world boss pourrait avoir été engagé sur votre royaume par votre guilde ou des amis (incorrect si l'info est reçue par inter-serveur)"
+L.CheckGear							= "Afficher une alerte au minuteur de pull si aucune arme principale ou une canne à pêche est équipée (raid uniquement)"
+L.WorldBossAlert					= "Afficher une alerte lorsqu'un world boss pourrait avoir été engagé ou vaincu par votre guilde ou des amis"
 L.WorldBuffAlert					= "Afficher une alerte et un décompte lorsqu'un événement annonçant un world buff est détecté sur votre royaume"
 
 L.Area_BugAlerts					= "Options des rapports de bugs"
@@ -294,9 +287,6 @@ L.EventDungeonMusic					= "Musique jouée dans les donjons/raids"
 L.EventEngageMusic					= "Musique jouée pendant les rencontres"
 L.Area_EventSoundsExtras			= "Options des événements sonores"
 L.EventMusicCombined				= "Autoriser tous les choix de musiques dans les sélections de donjons et de rencontres (changer cette option requiert de recharger l'interface)"
-L.Area_EventSoundsFilters			= "Conditions des événements sonores"
-L.EventFilterDungMythicMusic		= "Ne pas jouer de musique de donjon en difficulté Mythique/Mythique+"
-L.EventFilterMythicMusic			= "Ne pas jouer de musique de rencontre en difficulté Mythique/Mythique+"
 
 -- Tab: Timers
 L.TabCategory_Timers				= "Barres"
@@ -507,7 +497,7 @@ L.Area_HideBlizzard					= "Options de désactivation et de masquage Blizzard"
 L.HideBossEmoteFrame				= "Masquer les emotes des boss pendant les combats de boss"
 L.SpamBlockRaidWarning				= "Filtrer les annonces venant d'autres boss mods"
 L.SpamBlockBossWhispers				= "Filtrer les alertes DBM chuchotement pendant les combats"
-L.HideWatchFrame					= "Masquer le cadre de suivi (objectifs) pendant les combats de boss si aucun haut fait n'est suivi et si ce n'est pas en Mythique+"
+L.HideWatchFrame					= "Masquer le cadre de suivi (objectifs) pendant les combats de boss si aucun haut fait n'est suivi"
 L.HideGarrisonUpdates				= "Désactiver les notifications de fief pendant les combats de boss"
 L.HideGuildChallengeUpdates			= "Désactiver les notifications de défis de guilde pendant les combats de boss"
 L.HideQuestTooltips					= "Désactiver les objectifs de quête dans les info-bulles pendant les combats de boss"
@@ -543,7 +533,6 @@ L.OverrideBossIconOptions			= "Appliquer ma configuration d'icônes de boss à t
 L.OverrideBossSayOptions			= "Appliquer ma configuration de bulles de discussion de boss à tous les utilisateurs de DBM (si le paramètre de bulle de discussion est désactivé dans les options ci-dessus, cette option est ignorée)"--NYI
 L.ConfigAreaFooter					= "Les options de cette zone ne remplacent que temporairement la configuration des utilisateurs lors de l'engagement sans modifier leur configuration enregistrée."
 L.ConfigAreaFooter2					= "Il est recommandé de prendre en compte tous les rôles et de ne pas exclure les minuteurs/alertes dont un tank, etc. pourrait avoir besoin"
-
 L.Area_receivingOptions				= "Options de réception (Pas encore implémenté, à venir)"--NYI
 L.NoAnnounceOverride				= "Ne pas accepter les remplacements d'annonces des chefs de raid."--NYI
 L.NoTimerOverridee					= "Ne pas accepter les remplacements de minuteurs des chefs de raid."--NYI
@@ -553,17 +542,18 @@ L.ReceivingFooter2					= "Si vous activez ces options, c'est entre vous et le RL
 L.ReceivingFooter3					= "Si vous activez 'remplacer ma configuration de module', vos paramètres d'origine seront perdus lors du remplacement"--NYI
 
 
-L.TabFooter							= "Toutes les options de ce panneau ne fonctionnent que si vous êtes chef de groupe dans un groupe hors donjon/LFR"
+
+L.TabFooter							= "Les options de ce panneau ne fonctionnent que si vous êtes chef de groupe dans un raid"
 
 -- Panel: Privacy
 L.Tab_Privacy						= "Contrôles de confidentialité"
 L.Area_WhisperMessages				= "Options des chuchotements"
 L.AutoRespond						= "Répondre automatiquement aux chuchotements pendant les combats"
 L.WhisperStats						= "Inclure les victoires/défaites dans les réponses"
-L.DisableStatusWhisper				= "Désactiver les chuchotements de statut pour le groupe entier (requiert Chef de groupe). S'applique seulement aux raids normaux/héroïques/mythiques et aux donjons mythiques+."
+L.DisableStatusWhisper				= "Désactiver les chuchotements de statut pour le groupe entier (requiert Chef de groupe). S'applique seulement aux raids."
 L.Area_SyncMessages					= "Options de synchronisation des addons"
 L.DisableGuildStatus				= "Empêcher les messages de progression de se synchroniser avec la guilde, si vous êtes chef de groupe, cela affectera tous les utilisateurs de DBM dans votre groupe"
-L.EnableWBSharing					= "Partager quand vous engagez/battez un world boss avec votre guilde et vos amis battle.net qui sont sur le même royaume"
+L.EnableWBSharing					= "Partager quand vous engagez/battez un world boss avec les amis de votre liste d'amis (toujours partagé avec votre guilde)"
 
 -- Tab: Frames & Integrations
 L.TabCategory_Frames				= "Cadres & Intégrations"

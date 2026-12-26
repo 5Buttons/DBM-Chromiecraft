@@ -3,10 +3,11 @@ local L = mod:GetLocalizedStrings()
 
 mod.statTypes = "normal,heroic,mythic"
 
-mod:SetRevision("20261226040000")
+mod:SetRevision("20261226041500")
 mod:SetCreatureID(18473)
 mod:SetEncounterID(1902)
 
+mod:SetModelSound("Sound\\Creature\\TalonkingIkiss\\Auch_Ikiss_Intro01.wav", "Sound\\Creature\\TalonkingIkiss\\Auch_Ikiss_Intro01.wav")
 mod:SetModelID(18636)
 mod:SetModelScale(0.85)
 mod:RegisterCombat("combat")

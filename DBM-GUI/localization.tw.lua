@@ -116,13 +116,8 @@ L.RecordOnlyBosses			= "不記錄小怪的戰鬥 (只記錄首領。請於首領
 L.DoNotLogLFG				= "不記錄地城搜尋器或團隊搜尋器 (佇列的內容)"
 --Auto Logging: Recorded Content types
 L.Area_AutoLoggingContent	= "自動記錄內容"
-L.LogCurrentMythicRaids		= "當前等級傳奇團隊副本"--Retail Only
 L.LogCurrentRaids			= "當前等級團隊"
-L.LogTWRaids				= "時光漫遊 或 克羅米時光團隊副本"--Retail Only
 L.LogTrivialRaids			= "低等團隊副本 (低於角色等級)"
-L.LogCurrentMPlus			= "當前等級傳奇+地下城"--Retail Only
-L.LogCurrentMythicZero		= "當前等級傳奇0層地下城"--Retail Only
-L.LogTWDungeons				= "時光漫遊 或 克羅米時光地下城"--Retail Only
 L.LogCurrentHeroic			= "當前等級英雄地下城 (注意：如果您通過地城搜尋器佇列英雄並想要記錄，請關閉地城搜尋器過濾)"
 L.LogCurrentNormal			= "當前等級普通模式地下城 (注意：如果您通過地城搜尋器佇列英雄並想要記錄，請關閉地城搜尋器過濾)"
 L.LogTrivialDungeons		= "低等隊伍副本 (低於角色等級)"
@@ -238,12 +233,10 @@ L.CombatMessages			= "戰鬥訊息選項"
 L.ShowEngageMessage		= "在聊天視窗顯示開戰訊息"
 L.ShowDefeatMessage		= "在聊天視窗顯示戰勝/滅團訊息"
 L.ShowGuildMessages		= "在聊天視窗顯示公會的開戰/戰勝/滅團的訊息"
-L.ShowGuildMessagesPlus		= "同時也顯示公會史詩鑰石的開戰/戰勝/滅團的訊息(需要團隊選項)"
 
 L.Area_ChatAlerts			= "額外警告選項"
-L.RoleSpecAlert				= "當你加入團隊時拾取專精不符合你目前專精顯示警告訊息"
 L.CheckGear					= "開怪時顯示裝備警告訊息 (當你裝備的裝備等級低於包包裡40等以上或主手武器沒有裝備時顯示警告訊息)"
-L.WorldBossAlert			= "當你的公會成員或是朋友可能在你的伺服器上開戰世界首領時顯示警告訊息(如果發送者是被戰復的會不準確)"
+L.WorldBossAlert			= "當你的公會成員或是朋友可能在你的伺服器上開戰世界首領時顯示警告訊息"
 L.WorldBuffAlert			= "當你的伺服器的世界增益啟動時顯示警告訊息以及計時器"
 
 L.Area_BugAlerts			= "錯誤回報警報選項"
@@ -290,9 +283,6 @@ L.EventDungeonMusic				= "設定在地城/團隊中播放的音樂"
 L.EventEngageMusic				= "設置戰鬥期間播放的音樂"
 L.Area_EventSoundsExtras		= "事件音效選項"
 L.EventMusicCombined			= "允許在地城和戰鬥選擇的所有音效選項（更改此選項需要UI重載以生效）"
-L.Area_EventSoundsFilters		= "事件音效過濾條件"
-L.EventFilterDungMythicMusic	= "不要在傳奇/傳奇+難度播放地城音樂"
-L.EventFilterMythicMusic		= "不要在傳奇/傳奇+難度播放戰鬥音樂"
 
 -- Tab: HealthFrame
 L.Panel_HPFrame				= "血量框架"
@@ -474,7 +464,7 @@ L.PlayTTCountdownFinished	= "播放 TimerTracker 倒計時完成聲音"
 L.Panel_HideBlizzard		= "暴雪內建功能設置"
 L.Area_HideBlizzard			= "禁用及隱藏暴雪功能選項"
 L.HideBossEmoteFrame		= "首領戰鬥時隱藏團隊首領表情框架"
-L.HideWatchFrame			= "首領戰鬥時隱藏任務目標框架。如果沒有追蹤中的成就，或是不在傳奇+。"
+L.HideWatchFrame			= "首領戰鬥時隱藏任務目標框架。如果沒有追蹤中的成就。"
 L.HideGarrisonUpdates		= "首領戰鬥時隱藏追隨者任務完成提示"
 L.HideGuildChallengeUpdates	= "首領戰鬥時隱藏公會挑戰完成提示"
 L.HideQuestTooltips			= "首領戰鬥時隱藏任務目標提示"
@@ -493,7 +483,7 @@ L.Tab_Privacy				= "隱私控制"
 L.Area_WhisperMessages		= "密語訊息選項"
 L.AutoRespond				= "啟用戰鬥中自動密語回覆"
 L.WhisperStats				= "在密語回應中加入戰勝/滅團狀態"
-L.DisableStatusWhisper		= "停用整個團隊的狀態密語(需要為團隊領隊)。只適用於普通/英雄/傳奇難度與傳奇＋地城"
+L.DisableStatusWhisper		= "停用整個團隊的狀態密語(需要為團隊領隊)。只適用於團隊"
 L.Area_SyncMessages			= "插件同步選項"
 L.DisableGuildStatus		= "停用進度訊息同步到公會(如果為領隊，整個隊伍都會禁用。)"
 L.EnableWBSharing			= "當同個伺服器的公會與戰網好友開怪/擊敗世界首領時共享訊息。"

@@ -166,8 +166,6 @@ DBM.DefaultOptions = {
 	EventSoundMusic = "None",
 	EventSoundDungeonBGM = "None",
 	EventSoundMusicCombined = false,
-	EventDungMusicMythicFilter = true,
-	EventMusicMythicFilter = true,
 	Enabled = true,
 	ShowWarningsInChat = true,
 	ShowFakedRaidWarnings = false,
@@ -184,7 +182,6 @@ DBM.DefaultOptions = {
 	ShowEngageMessage = true,
 	ShowDefeatMessage = true,
 	ShowGuildMessages = true,
-	ShowGuildMessagesPlus = false,
 	AutoRespond = true,
 	EnableWBSharing = true,
 	WhisperStats = false,
@@ -224,16 +221,11 @@ DBM.DefaultOptions = {
 	AdvancedAutologBosses = false,
 	RecordOnlyBosses = false,
 	DoNotLogLFG = true,
-	LogCurrentMythicRaids = true,
 	LogCurrentRaids = true,
-	LogCurrentMPlus = true,
-	LogCurrentMythicZero = false,
 	LogCurrentHeroic = false,
 	LogCurrentNormal = false,
 	LogTrivialRaids = false,
-	LogTWRaids = false,
 	LogTrivialDungeons = false,
-	LogTWDungeons = false,
 	UseSoundChannel = "Master",
 	LFDEnhance = true,
 	WorldBossNearAlert = false,
@@ -399,7 +391,6 @@ DBM.DefaultOptions = {
 	LastRevision = 0,
 	DebugMode = false,
 	DebugLevel = 1,
-	RoleSpecAlert = true,
 	CheckGear = true,
 	WorldBossAlert = false,
 	WorldBuffAlert = false,
@@ -2998,7 +2989,7 @@ do
 		--First off, if you are in queue for something, lets not allow guildies or friends boot you from it.
 		if IsInInstance() or GetLFGMode() then return end
 		--Checks friends and guildies
-		if self.Options.AutoAcceptFriendInvite then
+		if self.Options.AutoAcceptFriendInvite or self.Options.AutoAcceptGuildInvite then
 			if checkForSafeSender(sender, self.Options.AutoAcceptFriendInvite, self.Options.AutoAcceptGuildInvite) then
 				AcceptPartyInvite()
 			end
@@ -3100,7 +3091,7 @@ do
 		end
 		if LastInstanceType ~= "raid" and LastInstanceType ~= "party" and not force then return end
 		fireEvent("DBM_MusicStart", "RaidOrDungeon")
-		if self.Options.EventSoundDungeonBGM and self.Options.EventSoundDungeonBGM ~= "None" and self.Options.EventSoundDungeonBGM ~= "" and not (self.Options.EventDungMusicMythicFilter and (savedDifficulty == "mythic" or savedDifficulty == "challenge")) then
+		if self.Options.EventSoundDungeonBGM and self.Options.EventSoundDungeonBGM ~= "None" and self.Options.EventSoundDungeonBGM ~= "" then
 			if not self.Options.RestoreSettingMusic then
 				self.Options.RestoreSettingMusic = tonumber(GetCVar("Sound_EnableMusic")) or 1
 				if self.Options.RestoreSettingMusic == 0 then
@@ -4110,7 +4101,6 @@ do
 			if DBM:AntiSpam(10, "GCB") then
 				if IsInInstance() then return end--Simple filter, if you are inside an instance, just filter it, if not in instance, good to go.
 				difficulty = tonumber(difficulty)
-				if not DBM.Options.ShowGuildMessagesPlus then return end
 				modId = tonumber(modId)
 				local bossName = modId and DBM:GetModLocalization(modId).general.name or name or CL.UNKNOWN
 				local difficultyName = guildDifficultyNames[difficulty] or PLAYER_DIFFICULTY1
@@ -4124,7 +4114,6 @@ do
 			if DBM:AntiSpam(10, "GCE") then
 				if IsInInstance() then return end--Simple filter, if you are inside an instance, just filter it, if not in instance, good to go.
 				difficulty = tonumber(difficulty)
-				if not DBM.Options.ShowGuildMessagesPlus then return end
 				modId = tonumber(modId)
 				local bossName = modId and DBM:GetModLocalization(modId).general.name or name or CL.UNKNOWN
 				local difficultyName = guildDifficultyNames[difficulty] or PLAYER_DIFFICULTY1
@@ -4601,11 +4590,11 @@ do
 		if self.Options.AFKHealthWarning and not DBM:IsEncounterInProgress() and UnitIsAFK("player") and self:AntiSpam(5, "AFK") then--You are afk and losing health, some griever is trying to kill you while you are afk/tabbed out.
 			self:FlashClientIcon()
 			local voice = DBM.Options.ChosenVoicePack2
-			local path = 8585--"Sound\\Creature\\CThun\\CThunYouWillDIe.wav"
 			if not voiceSessionDisabled and voice ~= "None" then
-				path = "Interface\\AddOns\\DBM-VP"..voice.."\\checkhp.ogg"
+				self:PlaySoundFile("Interface\\AddOns\\DBM-VP"..voice.."\\checkhp.ogg")
+			else
+				self:PlaySound(8585)--"Sound\\Creature\\CThun\\CThunYouWillDIe.wav"
 			end
-			self:PlaySound(path)
 			if UnitHealthMax("player") ~= 0 then
 				local health = UnitHealth("player") / UnitHealthMax("player") * 100
 				self:AddMsg(L.AFK_WARNING:format(health))
@@ -4837,6 +4826,7 @@ function checkWipe(self, confirm)
 			end
 		end
 		if wipe == 0 then
+			private.wipeStart = nil
 			self:Schedule(3, checkWipe, self)
 		elseif confirm then
 			for i = #inCombat, 1, -1 do
@@ -4847,6 +4837,7 @@ function checkWipe(self, confirm)
 				self:EndCombat(mod, true, nil, "checkWipe")
 			end
 		else
+			private.wipeStart = GetTime() - 1.5 -- checked every 3s, so on average the wipe was 1.5s ago
 			local maxDelayTime = (savedDifficulty == "worldboss" and 15) or 5 --wait 10s more on worldboss do actual wipe.
 			for _, v in ipairs(inCombat) do
 				maxDelayTime = v.combatInfo and v.combatInfo.wipeTimer and v.combatInfo.wipeTimer > maxDelayTime and v.combatInfo.wipeTimer or maxDelayTime
@@ -4982,6 +4973,10 @@ do
 --			savedDifficulty, difficultyText, difficultyIndex, LastGroupSize = self:GetCurrentInstanceDifficulty()
 --			encounterDifficulty, encounterDifficultyText, encounterDifficultyIndex = savedDifficulty, difficultyText, difficultyIndex
 			local name = mod.combatInfo.name
+			if mod.respawnTime then
+				DBT:CancelBar(L.TIMER_RESPAWN:format(name))
+				fireEvent("DBM_TimerStop", "DBMRespawnTimer")
+			end
 			local modId = mod.id
 			mod.inCombat = true
 			encounterInProgress = true
@@ -5163,7 +5158,7 @@ do
 				if self.Options.EventSoundEngage2 and self.Options.EventSoundEngage2 ~= "" and self.Options.EventSoundEngage2 ~= "None" then
 					self:PlaySoundFile(self.Options.EventSoundEngage2, nil, true)
 				end
-				if self.Options.EventSoundMusic and self.Options.EventSoundMusic ~= "None" and self.Options.EventSoundMusic ~= "" and not (self.Options.EventMusicMythicFilter and (savedDifficulty == "mythic" or savedDifficulty == "challenge")) and not mod.noStatistics then
+				if self.Options.EventSoundMusic and self.Options.EventSoundMusic ~= "None" and self.Options.EventSoundMusic ~= "" and not mod.noStatistics then
 					fireEvent("DBM_MusicStart", "BossEncounter")
 					if not self.Options.RestoreSettingMusic then
 						self.Options.RestoreSettingMusic = tonumber(GetCVar("Sound_EnableMusic")) or 1
@@ -5424,10 +5419,23 @@ do
 					end
 				end
 			end
+			if wipe and mod.respawnTime then
+				local respawnTime = mod.respawnTime - (private.wipeStart and GetTime() - private.wipeStart or 0)
+				if respawnTime > 1 then
+					local timerEnabled = self.Options.ShowRespawn and not self.Options.DontShowEventTimers
+					local text, icon = L.TIMER_RESPAWN:format(name), "Interface\\Icons\\Spell_Holy_BorrowedTime"
+					if timerEnabled then
+						DBT:CreateBar(respawnTime, text, icon)
+						fireEvent("DBM_TimerStart", "DBMRespawnTimer", text, respawnTime, icon, "extratimer", nil, 0)
+					end
+					fireEvent("DBM_TimerBegin", "DBMRespawnTimer", text, respawnTime, icon, "extratimer", nil, 0, modId, nil, nil, nil, nil, nil, nil, nil, nil, nil, timerEnabled)
+				end
+			end
 			if mod.OnCombatEnd then mod:OnCombatEnd(wipe) end
 			if mod.OnLeavingCombat then delayedFunction = mod.OnLeavingCombat end
 			self.BossHealth:Hide()
 			if #inCombat == 0 then--prevent error if you pulled multiple boss. (Earth, Wind and Fire)
+				private.wipeStart = nil
 				private.statusGuildDisabled, private.statusWhisperDisabled, private.raidIconsDisabled, private.chatBubblesDisabled = false, false, false, false
 				if self.Options.RecordOnlyBosses then
 					self:Schedule(10, self.StopLogging, self)--small delay to catch kill/died combatlog events
@@ -5530,37 +5538,14 @@ do
 			return false
 		end
 
-		--First checks are manual index checks versus table because even old content can be scaled up using M+ or TW scaling tech
-		--Current player level Mythic+
-		if self.Options.LogCurrentMPlus and (difficultyIndex or 0) == 8 then
-			return true
-		end
-		--Timewalking raid
-		if self.Options.LogTWRaids and (difficultyIndex == 24 or difficultyIndex == 33) and (instanceDifficultyBylevel[LastInstanceMapID] and instanceDifficultyBylevel[LastInstanceMapID][2] == 3) then
-			return true
-		end
-		--Timewalking Dungeon
-		if self.Options.LogTWDungeons and (difficultyIndex == 24 or difficultyIndex == 33) and (instanceDifficultyBylevel[LastInstanceMapID] and instanceDifficultyBylevel[LastInstanceMapID][2] == 2) then
-			return true
-		end
-
-		--Now we do checks relying on pre coded trivial check table
-		--Current level Mythic raid
-		if self.Options.LogCurrentMythicRaids and instanceDifficultyBylevel[LastInstanceMapID] and (instanceDifficultyBylevel[LastInstanceMapID][1] >= playerLevel) and (instanceDifficultyBylevel[LastInstanceMapID][2] == 3) and difficultyIndex == 16 then
-			return true
-		end
-		--Current player level non Mythic raid
-		if self.Options.LogCurrentRaids and instanceDifficultyBylevel[LastInstanceMapID] and (instanceDifficultyBylevel[LastInstanceMapID][1] >= playerLevel) and (instanceDifficultyBylevel[LastInstanceMapID][2] == 3) and difficultyIndex ~= 16
+		--Current player level raid
+		if self.Options.LogCurrentRaids and instanceDifficultyBylevel[LastInstanceMapID] and (instanceDifficultyBylevel[LastInstanceMapID][1] >= playerLevel) and (instanceDifficultyBylevel[LastInstanceMapID][2] == 3)
 		or difficultyIndex == 18 -- Custom (Warmane Events)
 		then
 			return true
 		end
 		--Trivial raid (ie one below players level)
 		if self.Options.LogTrivialRaids and instanceDifficultyBylevel[LastInstanceMapID] and (instanceDifficultyBylevel[LastInstanceMapID][1] < playerLevel) and (instanceDifficultyBylevel[LastInstanceMapID][2] == 3) then
-			return true
-		end
-		--Current level Mythic dungeon
-		if self.Options.LogCurrentMythicZero and instanceDifficultyBylevel[LastInstanceMapID] and (instanceDifficultyBylevel[LastInstanceMapID][1] >= playerLevel) and (instanceDifficultyBylevel[LastInstanceMapID][2] == 2) and difficultyIndex == 23 then
 			return true
 		end
 		--Current level Heroic dungeon

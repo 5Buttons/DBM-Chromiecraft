@@ -121,10 +121,7 @@ L.DoNotLogLFG				= "不记录随机5人本/团队副本"
 --Auto Logging: Recorded Content types
 L.Area_AutoLoggingContent	= "自动记录内容"
 L.LogCurrentRaids			= "当前等级团队副本"
-L.LogTWRaids				= "时光团队副本或通过克罗米进入的团队副本"--Retail Only
 L.LogTrivialRaids			= "低等级团队"
-L.LogCurrentMPlus			= "当前等级的M+5人本"--Retail Only
-L.LogTWDungeons				= "时光5人本或通过克罗米进入的5人本"--Retail Only
 L.LogCurrentHeroic			= "当前等级的英雄5人本"
 L.LogCurrentNormal			= "当前等级的普通5人本"
 L.LogTrivialDungeons		= "低等级地下城"
@@ -240,12 +237,10 @@ L.CombatMessages			= "战斗信息设置"
 L.ShowEngageMessage		= "在聊天窗口中显示开战信息"
 L.ShowDefeatMessage		= "在聊天窗口中显示击杀信息"
 L.ShowGuildMessages		= "在聊天窗口中显示公会开战/击杀/灭团信息"
-L.ShowGuildMessagesPlus		= "在聊天窗口中显示公会中的M+以上难度的开战/击杀/灭团信息(需要团队选项)"
 
 L.Area_ChatAlerts			= "其他警报选项"
-L.RoleSpecAlert				= "当进入团队时，如果拾取专精与当前角色专精不同，则显示警告。"
 L.CheckGear					= "当你身上的装备装等低于背包装等40点时显示警告。(可能没有装备某物品或装备了低等级的任务道具或没有装备主武器)"
-L.WorldBossAlert			= "当世界Boss进入战斗后发送警告，这个信息可能是你的朋友或者同公会成员发送的。 (由于跨服，卡位面等因素，可能不准确)"
+L.WorldBossAlert			= "当世界Boss进入战斗后发送警告，这个信息可能是你的朋友或者同公会成员发送的。"
 L.WorldBuffAlert			= "在您的位面启动世界增益释放时显示警报信息和计时器。"
 
 L.Area_BugAlerts			= "错误报告选项"
@@ -294,9 +289,6 @@ L.EventDungeonMusic			= "设置在副本内播放的音乐"
 L.EventEngageMusic			= "设置战斗过程中的音乐"
 L.Area_EventSoundsExtras	= "事件音效选项"
 L.EventMusicCombined		= "允许在副本内播放在音乐选项中的全部音效(需要/reload 才能加载)"
-L.Area_EventSoundsFilters	= "事件音效过滤条件"
-L.EventFilterDungMythicMusic= "不要在M/M+难度下播放副本音乐"
-L.EventFilterMythicMusic	= "不要在M/M+难度下播放战斗音乐"
 
 -- Tab: HealthFrame
 L.Panel_HPFrame				= "首领生命值框体"
@@ -496,7 +488,7 @@ L.Tab_Privacy				= "密语设置"
 L.Area_WhisperMessages		= "密语信息设置"
 L.AutoRespond				= "在战斗中自动回复私聊"
 L.WhisperStats				= "在回复的私聊中包含击杀或灭团次数统计信息"
-L.DisableStatusWhisper		= "屏蔽全团成员的密语(需要团长权限)。只对普通/英雄/神话团队和挑战/神话五人小队有效。"
+L.DisableStatusWhisper		= "屏蔽全团成员的密语(需要团长权限)。只对团队有效。"
 L.Area_SyncMessages			= "信息同步设置"
 L.DisableGuildStatus		= "禁止通报团队进度信息到公会(需要团长权限)"
 L.EnableWBSharing			= "当世界增益BUFF的激活或者世界BOSS刷新/击杀；分享给在同服务器的战网好友。 （此信息将始终与您的公会分享）"

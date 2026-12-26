@@ -112,13 +112,8 @@ L.RecordOnlyBosses			= "일반몹 기록 안함 (보스만 기록합니다. 보�
 L.DoNotLogLFG				= "던전 찾기와 공격대 찾기 기록 안함 (대기열 등록 콘텐트)"
 --Auto Logging: Recorded Content types
 L.Area_AutoLoggingContent	= "자동으로 기록할 콘텐트"
-L.LogCurrentMythicRaids		= "현재 확장팩 신화 레이드"--Retail Only
-L.LogCurrentRaids			= "현재 확장팩 비 신화 레이드 (영웅, 일반 그리고 던전 찾기와 공찾 기록 안함 옵션이 꺼져있을 경우엔 공찾까지)"
-L.LogTWRaids				= "시간여행 또는 크로미의 시간 레이드"--Retail Only
+L.LogCurrentRaids			= "현재 레벨 레이드"
 L.LogTrivialRaids			= "구 레이드 (이전 확장팩)"
-L.LogCurrentMPlus			= "현재 확장팩 신화+ 던전"--Retail Only
-L.LogCurrentMythicZero		= "현재 확장팩 신화 0단 던전"--Retail Only
-L.LogTWDungeons				= "시간여행 또는 크로미의 시간 레이드"--Retail Only
 L.LogCurrentHeroic			= "현재 확장팩 영웅 던전 (알림: 던전 찾기를 통해 영던을 돌면서 로그를 기록하고 싶다면 던전 찾기 기록 안함 옵션을 끄세요)"
 L.LogCurrentNormal			= "현재 확장팩 일반 던전 (알림: 던전 찾기를 통해 영던을 돌면서 로그를 기록하고 싶다면 던전 찾기 기록 안함 옵션을 끄세요)"
 L.LogTrivialDungeons		= "구 던전 (이전 확장팩)"
@@ -235,16 +230,14 @@ L.CombatMessages			= "전투 메시지 설정"
 L.ShowEngageMessage		= "대화창에 전투 시작 메시지 표시"
 L.ShowDefeatMessage		= "대화창에 처치/전멸 메시지 표시"
 L.ShowGuildMessages		= "대화창에 길드 레이드 전투 시작/보스 처치/전멸 메시지 표시"
-L.ShowGuildMessagesPlus		= "길드팟 신화+ 전투 시작/보스 처치/전멸 메시지도 표시 (길드 레이드 옵션 체크 필요)"
 
 L.Area_ChatAlerts			= "기타 알림 설정"
-L.RoleSpecAlert				= "공격대에 들어왔을 때 현재 전문화와 설정된 전리품 전문화가 맞지 않으면 알림 메시지 표시"
 L.CheckGear					= "풀링 타이머가 나오면 착용 장비 알림 메시지 표시 (착용 아이템 레벨이 소지한 아이템 레벨보다 40 이상 낮거나 주무기가 없을 경우)"
-L.WorldBossAlert			= "현재 서버에서 길드원이나 친구가 필드 보스 전투를 시작하면 알림 메시지 표시 (전송자가 연합 서버에 있다면 부정확합니다)"
+L.WorldBossAlert			= "현재 서버에서 길드원이나 친구가 필드 보스 전투를 시작하면 알림 메시지 표시"
 
 L.AutoRespond				= "전투중 귓속말 자동 응답"
 L.WhisperStats				= "귓속말 응답에 처치/전멸 통계 포함"
-L.DisableStatusWhisper		= "전체 파티/공격대의 귓속말 응답을 끕니다. (파티/공대장 권한 필요) 일반/영웅/신화 레이드 및 신화+ 던전에만 적용됩니다"
+L.DisableStatusWhisper		= "전체 파티/공격대의 귓속말 응답을 끕니다. (파티/공대장 권한 필요) 공격대에만 적용됩니다"
 L.DisableGuildStatus		= "길드에 진행 상황 알림 메시지를 전송하지 않습니다. (파티/공대장 권한 필요)"
 
 L.Area_BugAlerts			= "버그 제보 알림 설정"
@@ -289,9 +282,6 @@ L.EventDungeonMusic			= "던전/레이드에서 재생할 배경음 설정"
 L.EventEngageMusic			= "보스 전투 도중 재생할 배경음 설정"
 L.Area_EventSoundsExtras	= "이벤트 효과음 설정"
 L.EventMusicCombined		= "던전과 보스 전투 배경음에 모든 음악 사용 (변경사항을 적용하려면 UI 리로드 필요)"
-L.Area_EventSoundsFilters	= "이벤트 효과음 필터 적용 조건"
-L.EventFilterDungMythicMusic= "신화/신화+ 난이도에선 던전 배경음을 재생하지 않음"
-L.EventFilterMythicMusic	= "신화/신화+ 난이도에선 보스 전투 배경음을 재생하지 않음"
 
 -- Tab: HealthFrame
 L.Panel_HPFrame				= "보스 체력 프레임"
@@ -478,7 +468,7 @@ L.PlayTTCountdownFinished	= "TimerTracker 카운트다운 종료 사운드 재�
 L.Panel_HideBlizzard		= "블리자드 기능"
 L.Area_HideBlizzard			= "블리자드 기능 끄기 및 숨김 설정"
 L.HideBossEmoteFrame		= "보스 전투중 보스 감정표현 숨기기"
-L.HideWatchFrame			= "추적중인 업적이 없고 신화+ 난이도가 아니라면 보스 전투시 퀘스트 추적 프레임을 숨깁니다."
+L.HideWatchFrame			= "추적중인 업적이 없다면 보스 전투시 퀘스트 추적 프레임을 숨깁니다."
 L.HideGarrisonUpdates		= "보스 전투중 추종자 팝업 알림 숨기기"
 L.HideGuildChallengeUpdates	= "보스 전투중 길드 도전 과제 알림 숨기기"
 L.HideQuestTooltips			= "보스 전투중 툴팁에서 퀘스트 정보 숨기기"
@@ -497,7 +487,7 @@ L.Tab_Privacy				= "사생활 보호 수위 조정"
 L.Area_WhisperMessages		= "귓속말 설정"
 L.AutoRespond				= "전투중 자동 귓속말 답변"
 L.WhisperStats				= "귓속말 답변에 처치/전멸 통계 포함"
-L.DisableStatusWhisper		= "공격대 전반에 관한 상태 보고 귓속말을 끕니다. (공대장 권한 필요) 일반/영웅/신화 레이드와 신화+ 던전에만 적용됩니다"
+L.DisableStatusWhisper		= "공격대 전반에 관한 상태 보고 귓속말을 끕니다. (공대장 권한 필요) 공격대에만 적용됩니다"
 L.Area_SyncMessages			= "애드온 동기화 설정"
 L.DisableGuildStatus		= "동기화된 길드에게 레이드 진도 알림 메시지를 받지 않습니다. 공대장일 경우 이 옵션이 공격대 내 모든 DBM 사용자에게 적용됩니다"
 L.EnableWBSharing			= "길드와 같이 필드 보스 전투를 시작/처치시 같은 서버에 있는 배틀넷 친구에게 공유합니다."

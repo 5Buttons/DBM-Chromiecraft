@@ -62,7 +62,7 @@ L.Area_ProfilesSetup				= "DBM Profiles usage guide"
 L.Core_GUI							= "Core & GUI"
 L.General							= "General DBM Core Options"
 L.EnableMiniMapIcon					= "Show minimap button"
-L.UseSoundChannel					= "Set audio channel used by DBM to play alert sounds"
+L.UseSoundChannel					= "Set audio channel for DBM interface sounds (boss alerts always use the same channel on this client)"
 L.UseMasterChannel					= "Master audio channel."
 L.UseDialogChannel					= "Dialog audio channel."
 L.UseSFXChannel						= "Sound Effects (SFX) audio channel."
@@ -114,17 +114,12 @@ L.AutologBosses						= "Automatically record selected content using blizzard com
 L.AdvancedAutologBosses				= "Automatically record selected content with Transcriptor"
 --Auto Logging: Global filter Options
 L.Area_AutoLoggingFilters			= "Auto Logging Filters"
-L.RecordOnlyBosses					= "Do not record trash (Only records Bosses. Use '/dbm pull' before bosses to capture pre pull pots &amp; ENCOUNTER_START)"
-L.DoNotLogLFG						= "Do not record LFG or LFR (queued content)"
+L.RecordOnlyBosses					= "Do not record trash (Only records Bosses. Use '/dbm pull' before bosses to capture pre pull pots)"
+L.DoNotLogLFG						= "Do not record LFG (queued content)"
 --Auto Logging: Recorded Content types
 L.Area_AutoLoggingContent			= "Auto Logging Content"
-L.LogCurrentMythicRaids				= "Current level Mythic raids"--Retail Only
-L.LogCurrentRaids					= "Current level non Mythic raids (Heroic, Normal, and LFR if LFG/LFR filter is disabled)"
-L.LogTWRaids						= "Timewalking or Chromie Time raids"--Retail Only
+L.LogCurrentRaids					= "Current level raids"
 L.LogTrivialRaids					= "Trivial (below character level) raids"
-L.LogCurrentMPlus					= "Current level M+ dungeons"--Retail Only
-L.LogCurrentMythicZero				= "Current level Mythic 0 dungeons"--Retail Only
-L.LogTWDungeons						= "Timewalking or Chromie Time dungeons"--Retail Only
 L.LogCurrentHeroic					= "Current level Heroic dungeons (Note: if you are doing heroic via queuing and want it logged, turn off LFG filter)"
 L.LogCurrentNormal					= "Current level Normal dungeons (Note: if you are doing heroic via queuing and want it logged, turn off LFG filter)"
 L.LogTrivialDungeons				= "Trivial (below character level) dungeons"
@@ -242,12 +237,10 @@ L.CombatMessages					= "Combat Message Options"
 L.ShowEngageMessage					= "Show engage messages in chat frame"
 L.ShowDefeatMessage					= "Show kill/wipe messages in chat frame"
 L.ShowGuildMessages					= "Show engage/kill/wipe messages for guild raids in chat frame"
-L.ShowGuildMessagesPlus				= "Also show Mythic+ engage/kill/wipe messages for guild groups (requires raid option)"
 
 L.Area_ChatAlerts					= "Additional Alert Options"
-L.RoleSpecAlert						= "Show alert message on raid join when your loot spec does not match current spec"
-L.CheckGear							= "Show gear alert message during pull (when your equipped ilvl is much lower than bag ilvl (40+) or main weapon is not equipped)"
-L.WorldBossAlert					= "Show alert message when world bosses might have been engaged on your realm by guildies or friends (inaccurate if sender is CRZed)"
+L.CheckGear							= "Show alert message on pull timer when no main hand weapon or a fishing pole is equipped (raid only)"
+L.WorldBossAlert					= "Show alert message when world bosses might have been engaged or defeated by guildies or friends"
 L.WorldBuffAlert					= "Show alert message and timer when world buff RP has been started on your realm"
 
 L.Area_BugAlerts					= "Bug Reporting Alert Options"
@@ -294,9 +287,6 @@ L.EventDungeonMusic					= "Set music played inside dungeons/raids"
 L.EventEngageMusic					= "Set music played during encounters"
 L.Area_EventSoundsExtras			= "Event Sound Options"
 L.EventMusicCombined				= "Allow all music choices in dungeon and encounter selections (changing this option requires UIReload to reflect changes)"
-L.Area_EventSoundsFilters			= "Event Sound Filter Conditions"
-L.EventFilterDungMythicMusic		= "Do not play dungeon music on Mythic/Mythic+ difficulty"
-L.EventFilterMythicMusic			= "Do not play encounter music on Mythic/Mythic+ difficulty"
 
 -- Tab: Timers
 L.TabCategory_Timers				= "Timers"
@@ -507,7 +497,7 @@ L.Area_HideBlizzard					= "Blizzard Disable & Hide Options"
 L.HideBossEmoteFrame				= "Hide raid boss emote frame during boss fights"
 L.SpamBlockRaidWarning				= "Filter announces from other boss mods"
 L.SpamBlockBossWhispers				= "Filter DBM warning whispers while fighting"
-L.HideWatchFrame					= "Hide watch (objectives) frame during boss fights if no achievements are being tracked and if not in a Mythic+"
+L.HideWatchFrame					= "Hide watch (objectives) frame during boss fights if no achievements are being tracked"
 L.HideGarrisonUpdates				= "Hide follower toasts during boss fights"
 L.HideGuildChallengeUpdates			= "Hide guild challenge toasts during boss fights"
 L.HideQuestTooltips					= "Hide quest objectives from tooltips during boss fights"
@@ -541,7 +531,6 @@ L.OverrideBossIconOptions			= "Set all DBM users boss mod icon configuration to 
 L.OverrideBossSayOptions			= "Set all DBM users boss mod chat bubble configuration to my configuration (if chat bubble setting is disabled in above options, this option is ignored)"--NYI
 L.ConfigAreaFooter					= "Options in this area only temporariliy override users configuration on engage without altering their saved configuration."
 L.ConfigAreaFooter2					= "Recommended to consider all roles and do not exclude timers/alerts a tank, etc might need"
-
 L.Area_receivingOptions				= "Receiving Options (NYI, coming later)"--NYI
 L.NoAnnounceOverride				= "Do not accept announce overrides from raid leaders."--NYI
 L.NoTimerOverridee					= "Do not accept timer overrides from raid leaders."--NYI
@@ -551,17 +540,18 @@ L.ReceivingFooter2					= "If you enable these options, it's between you and RL i
 L.ReceivingFooter3					= "If you enable the 'replace my mod configuration' your original settings will be lost on override"--NYI
 
 
-L.TabFooter							= "All options in this panel only work if you are group leader in a non dungeon/LFR group"
+
+L.TabFooter							= "All options in this panel only work if you are group leader in a raid"
 
 -- Panel: Privacy
 L.Tab_Privacy						= "Privacy Controls"
 L.Area_WhisperMessages				= "Whisper Message Options"
 L.AutoRespond						= "Auto-respond to whispers while fighting"
 L.WhisperStats						= "Include kill/wipe stats in whisper responses"
-L.DisableStatusWhisper				= "Disable status whispers for the entire group (requires Group Leader). Applies only to normal/heroic/mythic raids and mythic+ dungeons"
+L.DisableStatusWhisper				= "Disable status whispers for the entire group (requires Group Leader). Applies only to raids"
 L.Area_SyncMessages					= "Addon Sync Options"
 L.DisableGuildStatus				= "Disable progression messages from being synced to guild. If group leader, this disables it for all DBM users in your group"
-L.EnableWBSharing					= "Share when you pull/defeat a world boss with your guild and your battle.net friends that are on same realm."
+L.EnableWBSharing					= "Share when you pull/defeat a world boss with friends on your friends list (always shared with your guild)"
 
 -- Tab: Frames & Integrations
 L.TabCategory_Frames				= "Frames & Integrations"
