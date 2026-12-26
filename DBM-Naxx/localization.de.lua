@@ -146,7 +146,6 @@ L:SetWarningLocalization({
 L:SetOptionLocalization({
 	WarningHealSoon		= "Zeige Vorwarnung für 3-Sekunden-Heilfenster",
 	WarningHealNow		= "Zeige Warnung für 3-Sekunden-Heilfenster",
-	SporeDamageAlert	= "Sende Flüsternachricht und verkünde Spieler in Raid die Sporen beschädigen\n(benötigt aktivierte Ankündigungen und (L)- oder (A)-Status)",
 	CorruptedSorting	= "Set infoframe sorting behaviour for $spell:55593", -- translation missing
 	Alphabetical		= "Sort in alphabetical order", -- translation missing
 	Duration			= "Sort by duration" -- translation missing

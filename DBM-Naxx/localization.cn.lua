@@ -153,7 +153,6 @@ L:SetWarningLocalization({
 L:SetOptionLocalization({
 	WarningHealSoon			= "为3秒后可以治疗显示提前警报",
 	WarningHealNow			= "为现在治疗显示警报",
-	SporeDamageAlert		= "在团队中提示谁杀死了孢子并发送悄悄话给该玩家\n(需要团长或助理权限)",
 	CorruptedSorting		= "Set infoframe sorting behaviour for $spell:55593", -- translation missing
 	Alphabetical			= "Sort in alphabetical order", -- translation missing
 	Duration				= "Sort by duration" -- translation missing

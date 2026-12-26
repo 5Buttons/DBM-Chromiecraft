@@ -143,7 +143,6 @@ L:SetWarningLocalization({
 L:SetOptionLocalization({
 	WarningHealSoon		= "Предупреждать заранее перед 3-х секундным окном исцеления",
 	WarningHealNow		= "Предупреждение для 3-х секундного окна исцеления",
-	SporeDamageAlert	= "Сообщать шепотом и объявлять в рейд игроков, наносящих урон спорам\n(требуются права лидера или помощника)",
 	CorruptedSorting	= "Set infoframe sorting behaviour for $spell:55593", -- translation missing
 	Alphabetical		= "Sort in alphabetical order", -- translation missing
 	Duration			= "Sort by duration" -- translation missing
