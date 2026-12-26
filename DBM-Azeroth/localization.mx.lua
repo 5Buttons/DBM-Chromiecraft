@@ -1,6 +1,17 @@
 if GetLocale() ~= "esMX" then return end
 local L
 
+-- Lord Kazzak (Blasted Lands)
+L = DBM:GetModLocalization("KazzakClassic")
+
+L:SetGeneralLocalization({
+	name = "Lord Kazzak"
+})
+
+L:SetMiscLocalization({
+	Pull		= "¡Por la Legión! ¡Por Kil'Jaeden!"
+})
+
 -- Azuregos (Azshara)
 L = DBM:GetModLocalization("Azuregos")
 

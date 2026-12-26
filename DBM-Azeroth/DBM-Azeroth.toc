@@ -28,8 +28,8 @@
 ## X-DBM-Mod-Name-zhTW: 艾澤拉斯 (經典)
 ## X-DBM-Mod-Name-zhCN: 世界首领 (经典)
 ## X-DBM-Mod-Sort: 1106
-## X-DBM-Mod-MapID: 182,35,44,27,122
-## X-DBM-Mod-LoadCID: 14889,14888,14887,14890,6109
+## X-DBM-Mod-MapID: 182,35,44,27,122,20
+## X-DBM-Mod-LoadCID: 14889,14888,14887,14890,6109,12397
 
 localization.en.lua
 localization.de.lua
@@ -41,6 +41,7 @@ localization.kr.lua
 localization.tw.lua
 localization.cn.lua
 
+KazzakClassic.lua
 Azuregos.lua
 Taerar.lua
 Ysondre.lua

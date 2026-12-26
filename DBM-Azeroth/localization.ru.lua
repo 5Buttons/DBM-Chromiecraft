@@ -1,6 +1,17 @@
 if GetLocale() ~= "ruRU" then return end
  local L
 
+-- Lord Kazzak (Blasted Lands)
+L = DBM:GetModLocalization("KazzakClassic")
+
+L:SetGeneralLocalization({
+	name = "Владыка Каззак"
+})
+
+L:SetMiscLocalization({
+	Pull		= "За Легион! За Кил'джедена!"
+})
+
 -- Azuregos (Azshara)
 L = DBM:GetModLocalization("Azuregos")
 

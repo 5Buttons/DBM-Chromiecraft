@@ -1,5 +1,16 @@
 local L
 
+-- Lord Kazzak (Blasted Lands)
+L = DBM:GetModLocalization("KazzakClassic")
+
+L:SetGeneralLocalization({
+	name = "Lord Kazzak"
+})
+
+L:SetMiscLocalization({
+	Pull		= "For the Legion! For Kil'Jaeden!"
+})
+
 -- Azuregos (Azshara)
 L = DBM:GetModLocalization("Azuregos")
 
