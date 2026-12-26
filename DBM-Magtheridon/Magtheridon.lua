@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Magtheridon", "DBM-Magtheridon")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261126190000")
+mod:SetRevision("20261226023140")
 mod:SetCreatureID(17257)
 mod:SetEncounterID(651)
 mod:SetModelID(18527)
@@ -83,7 +83,7 @@ end
 
 function mod:SPELL_AURA_APPLIED(args)
 	if args.spellId == 30757 and args:IsPlayer() and self:AntiSpam(3, 3) then
-		specWarnGTFO:Show(spellName)
+		specWarnGTFO:Show(args.spellName)
 		specWarnGTFO:Play("watchfeet")
 	end
 end

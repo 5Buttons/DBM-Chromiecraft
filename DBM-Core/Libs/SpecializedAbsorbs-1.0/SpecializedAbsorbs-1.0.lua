@@ -2,7 +2,7 @@
 -- SpecializedAbsorbs
 ------------------------------------------------------------------------
 
-local MAJOR, MINOR = "SpecializedAbsorbs-1.0", 4
+local MAJOR, MINOR = "SpecializedAbsorbs-1.0", 5
 local lib, oldminor = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then return end
 local Core
@@ -301,7 +301,7 @@ end
 
 -- Tries to get a working unitId
 local function GetUnitId(guid, name)
-	if name and UnitGUID(name) then
+	if name and UnitGUID(name) == guid then
 		return name
 	end
 	if UnitGUID("target") == guid then
@@ -343,14 +343,8 @@ end
 
 -- Tries to get a working unitId and calls the given UnitXXX() function
 local function UnitDispatch(func, guid, name)
-	local result = func(name)
-	if not result then
-		local unit = GetUnitId(guid, name)
-		if unit then
-			result = func(unit)
-		end
-	end
-	return result
+	local unit = GetUnitId(guid, name)
+	return unit and func(unit) or 0
 end
 
 --------------------

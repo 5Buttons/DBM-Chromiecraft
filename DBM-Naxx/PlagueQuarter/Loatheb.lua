@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Loatheb", "DBM-Naxx", 3)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20260727220131")
+mod:SetRevision("20261226022552")
 mod:SetCreatureID(16011)
 mod:SetEncounterID(1115)
 
@@ -11,8 +11,6 @@ mod:RegisterEventsInCombat(
 	"SPELL_CAST_SUCCESS 29234 29204 55052 55593 26662",
 	"SPELL_AURA_APPLIED 29185 29194 29196 29198",-- 29184 29195 29197 29199
 	"SPELL_AURA_REMOVED 29185 29194 29196 29198",-- 29184 29195 29197 29199
-	"SPELL_DAMAGE",
-	"SWING_DAMAGE",
 	"UNIT_DIED",
 	"SPELL_SUMMON 29234"
 )
@@ -32,7 +30,6 @@ local timerAura		= mod:NewBuffActiveTimer(17, 55593, nil, nil, nil, 5, nil, DBM_
 local timerBerserk	= mod:NewBerserkTimer(720)
 
 mod:AddInfoFrameOption(55593, "Tank|Healer")
-mod:AddBoolOption("SporeDamageAlert", false)
 if not DBM.Options.GroupOptionsBySpell then
 	mod:AddMiscLine(DBM_CORE_L.OPTION_CATEGORY_DROPDOWNS)
 end
@@ -129,14 +126,6 @@ function mod:SPELL_CAST_SUCCESS(args)
 	end
 end
 
---Spore loser function. Credits to Forte guild and their old discontinued dbm plugins. Sad to see that guild disband, best of luck to them!
-function mod:SPELL_DAMAGE(_, sourceName, _, _, destName, _, spellId, _, _, amount)
-	if self.Options.SporeDamageAlert and destName == "Spore" and spellId ~= 62124 and self:IsInCombat() then
-		SendChatMessage(sourceName..", You are damaging a Spore!!! ("..amount.." damage)", "RAID_WARNING")
-		SendChatMessage(sourceName..", You are damaging a Spore!!! ("..amount.." damage)", "WHISPER", nil, sourceName)
-	end
-end
-
 function mod:SPELL_AURA_APPLIED(args)
 	if args:IsSpellID(29194, 29196, 29185, 29198) and DBM:UnitDebuff(args.destName, 29184, 29195, 29197, 29199) then
 		hadCorrupted[args.destName] = GetTime() + 60
@@ -151,13 +140,6 @@ function mod:SPELL_AURA_REMOVED(args)
 		if args:IsPlayer() then
 			warnHealNow:Show()
 		end
-	end
-end
-
-function mod:SWING_DAMAGE(_, sourceName, _, _, destName, _, _, _, _, amount)
-	if self.Options.SporeDamageAlert and destName == "Spore" and self:IsInCombat() then
-		SendChatMessage(sourceName..", You are damaging a Spore!!! ("..amount.." damage)", "RAID_WARNING")
-		SendChatMessage(sourceName..", You are damaging a Spore!!! ("..amount.." damage)", "WHISPER", nil, sourceName)
 	end
 end
 

@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Chromaggus", "DBM-BWL", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261030120000")
+mod:SetRevision("20261226024505")
 mod:SetCreatureID(14020)
 mod:SetEncounterID(616)
 mod:SetModelID(14367)
@@ -52,12 +52,12 @@ local vulnerabilities = {
 --Constants
 -- https://wow.gamepedia.com/COMBAT_LOG_EVENT
 local spellInfo = {
-	[2] =	{"Holy",	{r=255, g=230, b=128},	"585"},-- Smite
-	[4] =	{"Fire",	{r=255, g=128, b=0},	"11366"},-- Pyroblast
-	[8] =	{"Nature",	{r=77, g=255, b=77},	"5176"},-- Wrath
-	[16] =	{"Frost",	{r=128, g=255, b=255},	"116"},-- Frostbolt
-	[32] =	{"Shadow",	{r=128, g=128, b=255},	"686"},-- Shadow Bolt
-	[64] =	{"Arcane",	{r=255, g=128, b=255},	"5143"},-- Arcane Missiles
+	[2] =	{"Holy",	{r=255/255, g=230/255, b=128/255},	585},-- Smite
+	[4] =	{"Fire",	{r=255/255, g=128/255, b=0/255},	11366},-- Pyroblast
+	[8] =	{"Nature",	{r=77/255, g=255/255, b=77/255},	5176},-- Wrath
+	[16] =	{"Frost",	{r=128/255, g=255/255, b=255/255},	116},-- Frostbolt
+	[32] =	{"Shadow",	{r=128/255, g=128/255, b=255/255},	686},-- Shadow Bolt
+	[64] =	{"Arcane",	{r=255/255, g=128/255, b=255/255},	5143},-- Arcane Missiles
 }
 
 local vulnSpells = {
@@ -106,7 +106,7 @@ local function update_vulnerability(self)
 	timerVuln:UpdateIcon(info[3])
 	timerVuln:UpdateName(name)
 	if not lastVulnName or lastVulnName ~= name then
-		warnVuln.icon = info[3]
+		warnVuln.icon = select(3, GetSpellInfo(info[3]))
 		warnVuln:Show(name)
 		lastVulnName = name
 		if self.Options.InfoFrame then

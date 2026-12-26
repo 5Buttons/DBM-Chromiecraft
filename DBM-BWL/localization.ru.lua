@@ -77,33 +77,6 @@ L:SetGeneralLocalization({
 	name = "Пламегор"
 })
 
------------------------
---  Vulnerabilities  --
------------------------
--- Chromaggus, Death Talon Overseer and Death Talon Wyrmguard
-L = DBM:GetModLocalization("TalonGuards")
-
-L:SetGeneralLocalization({
-	name = "Стражи Когтя Смерти"
-})
-
-L:SetWarningLocalization({
-	WarnVulnerable		= "Уязвимость к %s"
-})
-
-L:SetOptionLocalization({
-	WarnVulnerable		= "Показывать предупреждение об уязвимости к заклинаниям"
-})
-
-L:SetMiscLocalization({
-	Fire		= "Огню",
-	Nature		= "силам Природы",
-	Frost		= "магии Льда",
-	Shadow		= "Темной магии",
-	Arcane		= "Тайной магии",
-	Holy		= "Светлой магии"
-})
-
 ------------------
 --  Chromaggus  --
 ------------------
@@ -194,4 +167,30 @@ L:SetMiscLocalization({
 	YellHunter	= "Охотники со своими жалкими пугачами!",
 	YellMage	= "И маги тоже? Осторожнее надо быть, когда играешь с магией...",
 	YellDK		= "Рыцари смерти! Сюда!"
+})
+
+-----------------
+--  BWL Trash  --
+-----------------
+L = DBM:GetModLocalization("BWLTrash")
+
+L:SetGeneralLocalization({
+	name = "Трэш: Логово Крыла Тьмы"
+})
+
+L:SetWarningLocalization({
+	WarnVulnerable		= "Уязвимость к %s"
+})
+
+L:SetOptionLocalization({
+	WarnVulnerable		= "Предупреждение об уязвимости к заклинаниям"
+})
+
+L:SetMiscLocalization({
+	Fire		= "Огню",
+	Nature		= "силам Природы",
+	Frost		= "магии Льда",
+	Shadow		= "Темной магии",
+	Arcane		= "Тайной магии",
+	Holy		= "Светлой магии"
 })

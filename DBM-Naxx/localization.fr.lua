@@ -147,7 +147,6 @@ L:SetWarningLocalization({
 L:SetOptionLocalization({
 	WarningHealSoon		= "Activer l'avertissement \"Soins dans 3 sec\" ",
 	WarningHealNow		= "Activer l'avertissement \"SOIGNEZ MAINTENANT\" ",
-	SporeDamageAlert	= "Envoyer un murmure et annoncer aux joueurs de raid qui endommagent les spores\n(nécessite que l'annonce soit activée et le statut de leader/promu)",
 	CorruptedSorting	= "Set infoframe sorting behaviour for $spell:55593", -- translation missing
 	Alphabetical		= "Sort in alphabetical order", -- translation missing
 	Duration			= "Sort by duration" -- translation missing

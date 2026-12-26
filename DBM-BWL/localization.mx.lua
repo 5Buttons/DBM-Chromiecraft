@@ -76,33 +76,6 @@ L:SetGeneralLocalization({
 	name = "Flamagor"
 })
 
------------------------
---  Vulnerabilities  --
------------------------
--- Chromaggus, Death Talon Overseer and Death Talon Wyrmguard
-L = DBM:GetModLocalization("TalonGuards")
-
-L:SetGeneralLocalization({
-	name = "Guardias Garramortal"
-})
-
-L:SetWarningLocalization({
-	WarnVulnerable		= "Vulnerabilidad: %s"
-})
-
-L:SetOptionLocalization({
-	WarnVulnerable		= "Mostrar aviso de vulnerabilidades de hechizo"
-})
-
-L:SetMiscLocalization({
-	Fire		= "Fuego",
-	Nature		= "Naturaleza",
-	Frost		= "Escarcha",
-	Shadow		= "Sombras",
-	Arcane		= "Arcano",
-	Holy		= "Sagrado"
-})
-
 ------------------
 --  Chromaggus  --
 ------------------
@@ -184,4 +157,26 @@ L:SetMiscLocalization({
 	YellHunter	= "¡Cazadores y sus molestas cerbatanas!",
 	YellMage	= "¿Magos también? Deberíais tener más cuidado cuando jugáis con la magia...",
 	YellDK		= "¡Caballeros de la Muerte... venid aquí!"
+})
+
+-----------------
+--  BWL Trash  --
+-----------------
+L = DBM:GetModLocalization("BWLTrash")
+
+L:SetWarningLocalization({
+	WarnVulnerable		= "Vulnerabilidad: %s"
+})
+
+L:SetOptionLocalization({
+	WarnVulnerable		= "Mostrar anuncio para vulnerabilidades de hechizo"
+})
+
+L:SetMiscLocalization({
+	Fire		= "Fuego",
+	Nature		= "Naturaleza",
+	Frost		= "Escarcha",
+	Shadow		= "Sombras",
+	Arcane		= "Arcano",
+	Holy		= "Sagrado"
 })

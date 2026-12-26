@@ -1,6 +1,17 @@
 if GetLocale() ~= "koKR" then return end
 local L
 
+-- Lord Kazzak (Blasted Lands)
+L = DBM:GetModLocalization("KazzakClassic")
+
+L:SetGeneralLocalization({
+	name = "군주 카자크"
+})
+
+L:SetMiscLocalization({
+	Pull		= "불타는 군단과 킬제덴을 위하여!"
+})
+
 -- Azuregos (Azshara)
 L = DBM:GetModLocalization("Azuregos")
 

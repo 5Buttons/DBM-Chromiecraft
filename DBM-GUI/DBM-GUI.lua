@@ -254,8 +254,13 @@ do
 	end
 
 	function DBM_GUI:ImportProfile(import)
-		local success, deserialized = LibSerialize:Deserialize(LibDeflate:DecompressDeflate(LibDeflate:DecodeForPrint(import)))
-		if not success then
+		local decoded = LibDeflate:DecodeForPrint(import)
+		local decompressed = decoded and LibDeflate:DecompressDeflate(decoded)
+		local success, deserialized
+		if decompressed then
+			success, deserialized = LibSerialize:Deserialize(decompressed)
+		end
+		if not success or type(deserialized) ~= "table" then
 			DBM:AddMsg("Failed to deserialize")
 			return false
 		elseif popupFrame.importFunc then

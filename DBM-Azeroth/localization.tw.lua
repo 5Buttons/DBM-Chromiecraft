@@ -1,6 +1,17 @@
 if GetLocale() ~= "zhTW" then return end
 local L
 --Last update: 2020/07/03 （重新整理）
+-- Lord Kazzak (Blasted Lands)
+L = DBM:GetModLocalization("KazzakClassic")
+
+L:SetGeneralLocalization({
+	name = "卡札克"
+})
+
+L:SetMiscLocalization({
+	Pull		= "為了軍團！為了基爾加德！"
+})
+
 -- Azuregos (Azshara)
 L = DBM:GetModLocalization("Azuregos")
 

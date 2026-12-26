@@ -44,6 +44,7 @@
 ## X-DBM-Mod-LoadZone-koKR: 아키나이 납골당, 지옥불 성루, 마나 무덤, 피의 용광로, 지하수렁, 증기 저장고, 으스러진 손의 전당, 세데크 전당, 강제 노역소, 알카트라즈, 어둠의 미궁, 신록의 정원, 메카나르, 옛 힐스브래드 구릉지, 마법학자의 정원, 검은늪
 
 localization.en.lua
+localization.cn.lua
 localization.de.lua
 localization.kr.lua
 localization.ru.lua

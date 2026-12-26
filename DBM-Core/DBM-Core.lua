@@ -741,7 +741,6 @@ do
 	local registeredEvents = {}
 	local registeredSpellIds = {}
 	local unfilteredCLEUEvents = {}
-	local registeredUnitEventIds = {}
 	local argsMT = {__index = {}}
 	local args = setmetatable({}, argsMT)
 
@@ -828,7 +827,6 @@ do
 			-- Register valid units for retail-like mod:RegisterEvents("UNIT_SPELLCAST_START boss1")
 			mod.registeredUnitEvents = mod.registeredUnitEvents or {}
 			if next(uIds) then
-				registeredUnitEventIds[event] = (registeredUnitEventIds[event] or 0) + #uIds
 				mod.registeredUnitEvents[event] = uIds
 			end
 			unitMainFrame:RegisterEvent(event)
@@ -838,14 +836,6 @@ do
 			for i = 1, select("#", ...) do
 				local uId = select(i, ...)
 				if not uId then break end
-				local refs = (registeredUnitEventIds[event] or 1) - 1
-				registeredUnitEventIds[event] = refs
-				if refs <= 0 then
-					registeredUnitEventIds[event] = nil
-					if unitMainFrame then
-						unitMainFrame:UnregisterEvent(event)
-					end
-				end
 				if mod.registeredUnitEvents and mod.registeredUnitEvents[event] then
 					for k, v in ipairs(mod.registeredUnitEvents[event]) do
 						if v == uId then
@@ -867,13 +857,16 @@ do
 					end
 				end
 			end
-			for i = #registeredEvents[event], 1, -1 do
-				if registeredEvents[event][i] == mod then
-					tremove(registeredEvents[event], i)
+			local mods = registeredEvents[event]
+			if not mods then return end
+			for i = #mods, 1, -1 do
+				if mods[i] == mod then
+					tremove(mods, i)
 				end
 			end
-			if #registeredEvents[event] == 0 then
+			if #mods == 0 then
 				registeredEvents[event] = nil
+				unitMainFrame:UnregisterEvent(event)
 			end
 		end
 
@@ -1166,7 +1159,7 @@ do
 	function DBM:COMBAT_LOG_EVENT_UNFILTERED(timestamp, event, sourceGUID, sourceName, sourceFlags, destGUID, destName, destFlags, extraArg1, extraArg2, extraArg3, extraArg4, extraArg5, extraArg6, extraArg7, extraArg8, extraArg9, extraArg10, extraArg11, extraArg12)
 		if not registeredEvents[event] then return end
 		local eventSub6 = event:sub(0, 6)
-		if (eventSub6 == "SPELL_" or eventSub6 == "RANGE_") --[[and not unfilteredCLEUEvents[event]--]] and registeredSpellIds[event] then -- why is unfilteredCLEUEvents event count even needed here? Just broke the function altogether
+		if (eventSub6 == "SPELL_" or eventSub6 == "RANGE_") and not unfilteredCLEUEvents[event] and registeredSpellIds[event] then
 			if not registeredSpellIds[event][extraArg1] then return end
 		end
 		-- process some high volume events without building the whole table which is somewhat faster
@@ -1512,7 +1505,6 @@ do
 				"CHAT_MSG_RAID_BOSS_EMOTE",
 				"CHAT_MSG_RAID_BOSS_WHISPER",
 				"PLAYER_ENTERING_WORLD",
-				"SPELL_CAST_SUCCESS",
 				"LFG_PROPOSAL_SHOW",
 				"LFG_PROPOSAL_FAILED",
 				"READY_CHECK",
@@ -2417,7 +2409,7 @@ end
 function DBM:AddDefaultOptions(t1, t2)
 	for i, v in pairs(t2) do
 		if t1[i] == nil then
-			t1[i] = v
+			t1[i] = self:CopyProfileValue(v)
 		elseif type(v) == "table" and type(t1[i]) == "table" then
 			self:AddDefaultOptions(t1[i], v)
 		end
@@ -3513,7 +3505,6 @@ do
 		end
 		local name = DBM:GetFullPlayerNameByGUID(iconSetPerson[optionName]) or CL.UNKNOWN
 		DBM:Debug(name.." was elected icon setter for "..optionName, 2)
-		DBM:AddMsg(name.." was elected icon setter for "..optionName)
 	end
 
 	syncHandlers["DBMv4-Kill"] = function(_, cId)
@@ -3669,6 +3660,8 @@ do
 			DBM:FlashClientIcon()
 			if not DBM.Options.DontShowPT2 then
 				dummyMod.timer:Start(timer, L.TIMER_PULL)
+			end
+			if sender == playerName then
 				sendSync("DBMv4-Pizza", ("%s\t%s\t%s"):format(timer, L.TIMER_PULL, tostring(true))) -- Backwards compatibility so old DBMs can receive pull timers from this DBM
 			end
 			if not DBM.Options.DontShowPTCountdownText and TT then
@@ -3721,6 +3714,7 @@ do
 
 	do
 		local dummyMod2 -- dummy mod for the break timer
+		local clearBreakTimer
 		function breakTimerStart(self, timer, sender)
 			if not dummyMod2 then
 				local threshold = DBM.Options.PTCountThreshold2
@@ -3738,6 +3732,10 @@ do
 			end
 			dummyMod2.text:Cancel()
 			DBM.Options.RestoreSettingBreakTimer = nil
+			if clearBreakTimer then
+				AceTimer:CancelTimer(clearBreakTimer)
+				clearBreakTimer = nil
+			end
 			if timer == 0 then--"/dbm break 0" will strictly be used to cancel the break timer (which is why we let above part of code run but not below)
 				if wasRunning and sender then
 					DBM:AddMsg(L.ANNOUNCE_BREAK_CANCEL:format(sender))
@@ -3747,6 +3745,8 @@ do
 			self.Options.RestoreSettingBreakTimer = timer.."/"..time()
 			if not self.Options.DontShowPT2 then
 				dummyMod2.timer:Start(timer)
+			end
+			if sender == playerName then
 				sendSync("DBMv4-Pizza", ("%s\t%s\t%s"):format(timer, L.TIMER_BREAK, tostring(true))) -- Backwards compatibility so old DBMs can receive break timers from this DBM
 			end
 			if not self.Options.DontShowPTText then
@@ -3767,7 +3767,7 @@ do
 				if timer/60 > 1 then dummyMod2.text:Schedule(timer - 1*60, L.BREAK_MIN:format(1)) end
 				dummyMod2.text:Schedule(timer, L.ANNOUNCE_BREAK_OVER:format(hour..":"..minute))
 			end
-			AceTimer:ScheduleTimer(function() self.Options.RestoreSettingBreakTimer = nil end, timer)
+			clearBreakTimer = AceTimer:ScheduleTimer(function() self.Options.RestoreSettingBreakTimer = nil end, timer)
 		end
 	end
 

@@ -75,33 +75,6 @@ L:SetGeneralLocalization({
 	name = "Flamegor"
 })
 
------------------------
---  Vulnerabilities  --
------------------------
--- Chromaggus, Death Talon Overseer and Death Talon Wyrmguard
-L = DBM:GetModLocalization("TalonGuards")
-
-L:SetGeneralLocalization({
-	name = "Talon Guards"
-})
-
-L:SetWarningLocalization({
-	WarnVulnerable		= "%s Vulnerability"
-})
-
-L:SetOptionLocalization({
-	WarnVulnerable		= "Show warning for spell vulnerabilities"
-})
-
-L:SetMiscLocalization({
-	Fire		= "Fire",
-	Nature		= "Nature",
-	Frost		= "Frost",
-	Shadow		= "Shadow",
-	Arcane		= "Arcane",
-	Holy		= "Holy"
-})
-
 ------------------
 --  Chromaggus  --
 ------------------
@@ -159,11 +132,13 @@ L:SetWarningLocalization({
 })
 
 L:SetTimerLocalization({
-	TimerClassCall		= "%s call ends"
+	TimerClassCall		= "%s call ends",
+	TimerAddsSpawn		= "Adds spawning"
 })
 
 L:SetOptionLocalization({
 	TimerClassCall		= "Show timer for class call duration",
+	TimerAddsSpawn		= "Show timer for first adds spawning",
 	WarnAddsLeft		= "Announce kills remaining until Stage 2 is triggered",
 	WarnClassCall		= "Announce class calls",
 	specwarnClassCall	= "Show Special warning when you are affected by class call"
@@ -194,4 +169,21 @@ L = DBM:GetModLocalization("BWLTrash")
 
 L:SetGeneralLocalization({
 	name = "BWL: Trash"
+})
+
+L:SetWarningLocalization({
+	WarnVulnerable		= "%s Vulnerability"
+})
+
+L:SetOptionLocalization({
+	WarnVulnerable		= "Show warning for spell vulnerabilities"
+})
+
+L:SetMiscLocalization({
+	Fire		= "Fire",
+	Nature		= "Nature",
+	Frost		= "Frost",
+	Shadow		= "Shadow",
+	Arcane		= "Arcane",
+	Holy		= "Holy"
 })
