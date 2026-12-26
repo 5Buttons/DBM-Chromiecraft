@@ -212,7 +212,6 @@ L.WorldBossAlert			= "Mostrar mensaje de alerta cuando un amigo o miembro de her
 
 L.Area_BugAlerts			= "Opciones de alertas de informes de fallos"
 L.BadTimerAlert				= "Mostrar mensaje en el chat cuando DBM detecte un temporizador erróneo"
-L.BadIDAlert				= "Mostrar mensaje en el chat cuando DBM detecte una ID de hechizo o guía de aventuras incorrecta"
 
 -- Panel: Spoken Alerts Frame
 L.Panel_SpokenAlerts		= "Alertas de voz"
@@ -362,7 +361,6 @@ L.Area_SpamFilter_Misc		= "Opciones de filtros globales varios"
 L.SpamBlockNoSetIcon		= "Desactivar asignación automática de iconos"
 L.SpamBlockNoRangeFrame		= "Ocultar marcos de distancia"
 L.SpamBlockNoInfoFrame		= "Ocultar marcos de información"
-L.SpamBlockNoHudMap			= "Ocultar indicadores"
 L.SpamBlockNoNameplate		= "Ocultar auras de placas de nombres (las deshabilita por completo)"
 L.SpamBlockNoYells			= "Desactivar envío automático de mensajes en el chat"
 L.SpamBlockNoNoteSync		= "Rechazar automáticamente notas compartidas"

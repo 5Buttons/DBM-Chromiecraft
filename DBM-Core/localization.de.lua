@@ -221,10 +221,8 @@ L.SLASHCMD_HELP				= {
 	"-----------------",
 	"/dbm unlock: Zeigt einen bewegbaren Timer an (alias: move).",
 	"/range <number> oder /distance <number>: Zeige Abstandsfenster. /rrange oder /rdistance um die Farben zu invertieren.",
-	"/hudar <number>: Zeige HudMap-basierenden Abstandssucher.",
 	"/dbm timer: Startet einen benutzerdefinierten DBM-Timer, siehe '/dbm timer' für Details.",
 	"/dbm arrow: Zeigt den DBM-Pfeil, siehe '/dbm arrow help' für Details.",
-	"/dbm hud: Zeige die DBM-HudMap, siehe '/dbm hud' für Details.",
 	"/dbm help2: Zeige Slash-Kommandos für das Management von Schlachtzügen."
 }
 L.SLASHCMD_HELP2				= {

@@ -242,10 +242,8 @@ L.SLASHCMD_HELP				= {
 	"----------------",
 	"/dbm unlock: 움직일 수 있는 상태 바 타이머를 표시합니다. (단축 명령어: move)",
 	"/range <숫자> 또는 /distance <숫자>: 거리 창을 표시합니다. /rrange 또는 /rdistance는 색상을 반대로 표시합니다.",
-	"/hudar <number>: HUD 기반 거리 탐지기를 표시합니다.",
 	"/dbm timer: 사용자 지정 " .. L.DBM .. " 타이머를 시작합니다. 자세한 내용은 '/dbm timer'를 참고하세요.",
 	"/dbm arrow: " .. L.DBM .. " 화살표를 표시합니다. 자세한 내용은 '/dbm arrow help'를 참고하세요.",
-	"/dbm hud: " .. L.DBM .. " HUD를 표시합니다. 자세한 내용은 '/dbm hud'를 참고하세요.",
 	"/dbm help2: 공격대 관리와 관련된 슬래시 명령어를 표시합니다."
 }
 L.SLASHCMD_HELP2				= {

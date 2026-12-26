@@ -243,10 +243,8 @@ L.SLASHCMD_HELP				= {
 	"-----------------",
 	"/dbm unlock: Muestra un temporizador de ejemplo desplazable (alias: move).",
 	"/range <número> o /distance <número>: Muestra el marco de distancia. /rrange y /rdistance invierten el color.",
-	"/hudar <número>: Muestra el indicador de distancia en pantalla.",
 	"/dbm timer: Inicia un temporizador personalizado de DBM. Consulta '/dbm timer' para más detalles.",
 	"/dbm arrow: Muestra la flecha de DBM. Consulta '/dbm arrow help' para más detalles.",
-	"/dbm hud: Muestra el indicador en pantalla de DBM. Escribe '/dbm hud' para más detalles.",
 	"/dbm help2: Lista los comandos de banda de DBM."
 }
 L.SLASHCMD_HELP2				= {

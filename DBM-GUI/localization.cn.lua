@@ -245,7 +245,6 @@ L.WorldBuffAlert			= "在您的位面启动世界增益释放时显示警报信�
 
 L.Area_BugAlerts			= "错误报告选项"
 L.BadTimerAlert				= "在聊天窗口中显示DBM检测到计时器错误且至少有1秒不正确的信息"
-L.BadIDAlert				= "在聊天窗口中显示DBM检测到使用中的无效技能或日志ID的信息"
 
 -- Panel: Spoken Alerts Frame
 L.Panel_SpokenAlerts		= "语音警报"
@@ -427,7 +426,6 @@ L.Area_SpamFilter_Misc		= "全局过滤设置"
 L.SpamBlockNoSetIcon		= "不在目标上设定标记"
 L.SpamBlockNoRangeFrame		= "不显示距离雷达框体"
 L.SpamBlockNoInfoFrame		= "不显示信息框体"
-L.SpamBlockNoHudMap			= "不显示 HudMap"
 L.SpamBlockNoNameplate		= "不显示姓名面板高亮"
 L.SpamBlockNoYells			= "不在战斗中大喊"
 L.SpamBlockNoNoteSync		= "不接受别人分享的自定义备注"

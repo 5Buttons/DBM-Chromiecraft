@@ -245,7 +245,6 @@ L.WorldBuffAlert					= "Afficher une alerte et un décompte lorsqu'un événemen
 
 L.Area_BugAlerts					= "Options des rapports de bugs"
 L.BadTimerAlert						= "Afficher un message quand DBM détecte un décompte erroné avec au moins 1 seconde de différence"
-L.BadIDAlert						= "Afficher un message quand DBM détecte une capacité ou entrée de journal erronée"
 
 -- Panel: Spoken Alerts Frame
 L.Panel_SpokenAlerts				= "Alertes vocales"
@@ -418,7 +417,6 @@ L.Area_SpamFilter_Misc				= "Options diverses de désactivation et de filtrage g
 L.SpamBlockNoSetIcon				= "Ne pas placer d'icônes sur les cibles"
 L.SpamBlockNoRangeFrame				= "Ne pas afficher le cadre des portées"
 L.SpamBlockNoInfoFrame				= "Ne pas afficher le cadre d'information"
-L.SpamBlockNoHudMap					= "Ne pas afficher la HudMap"
 
 L.SpamBlockNoYells					= "Ne pas envoyer de cris dans le chat"
 L.SpamBlockNoNoteSync				= "Ne pas accepter les notes partagées"

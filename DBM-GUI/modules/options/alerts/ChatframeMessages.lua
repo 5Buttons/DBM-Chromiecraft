@@ -18,4 +18,3 @@ generalExtraAlerts:CreateCheckButton(L.WorldBossAlert, true, nil, "WorldBossAler
 
 local generalBugsAlerts = generalWarningPanel:CreateArea(L.Area_BugAlerts)
 generalBugsAlerts:CreateCheckButton(L.BadTimerAlert, true, nil, "BadTimerAlert")
-generalBugsAlerts:CreateCheckButton(L.BadIDAlert, true, nil, "BadIDAlert")

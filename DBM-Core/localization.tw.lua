@@ -246,10 +246,8 @@ L.SLASHCMD_HELP				= {
 	"-----------------",
 	"/dbm unlock：顯示一個可移動的計時器（也可使用：move）。",
 	"/range <數字> or /distance <數字>: 顯示距離框架。/rrange 或 /rdistance 顯示相反色。",
-	"/hudar <數字>: 顯示基於距離查詢的HUD。",
 	"/dbm timer: 開始一個自訂的"..L.DBM.."計時器，輸入'/dbm timer'獲得更多訊息。",
 	"/dbm arrow: 顯示"..L.DBM.."箭頭，輸入'/dbm arrow help'獲得更多訊息。",
-	"/dbm hud: 顯示"..L.DBM.." hud，輸入'/dbm hud'獲得更多訊息。",
 	"/dbm help2: 顯示團隊管理指令",
 }
 L.SLASHCMD_HELP2				= {

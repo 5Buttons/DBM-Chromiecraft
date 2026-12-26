@@ -243,10 +243,8 @@ L.SLASHCMD_HELP				= {
 	"-----------------",
 	"/dbm unlock: 显示一个可移动的计时条，可通过对它来移动所有" .. L.DBM .. "计时条的位置(也可使用: move)。",
 	"/range <码> 或者 /distance <码>: 显示距离雷达窗体。使用 /rrange 或者 /rdistance 翻转颜色。",
-	"/hudar <码>: 显示基于HUD的距离显示器提示器。",
 	"/dbm timer: 启动一个" .. L.DBM .. "计时器，输入'/dbm timer'查询更多信息。",
 	"/dbm arrow: 显示" .. L.DBM .. "箭头，输入'/dbm arrow'查询更多信息。",
-	"/dbm hud: 显示DBM hud，输入'/dbm hud'查询更多信息。",
 	"/dbm help2: 显示用于团队的命令"
 }
 L.SLASHCMD_HELP2				= {
