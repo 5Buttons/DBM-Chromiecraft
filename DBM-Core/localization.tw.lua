@@ -289,7 +289,6 @@ L.ANNOUNCE_PULL_TARGET			= "%2$d秒後開打%1$s! (%3$s 發起)"
 L.ANNOUNCE_PULL_NOW_TARGET		= "%s現在開打!"
 L.GEAR_WARNING					= "警告：檢查裝備。你的所裝備的裝備等級低於包包中的裝備%d個等級。"
 L.GEAR_WARNING_WEAPON			= "警告：檢查你是否裝備正確的武器。"
-L.GEAR_FISHING_POLE				= "釣魚竿"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL = "成就"
 

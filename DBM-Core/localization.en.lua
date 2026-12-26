@@ -312,7 +312,6 @@ L.ANNOUNCE_PULL_TARGET					= "Pulling %s in %d sec. (Sent by %s)"
 L.ANNOUNCE_PULL_NOW_TARGET				= "Pulling %s now!"
 L.GEAR_WARNING							= "Warning: Check gear. Your equipped ilvl is %d lower than bag ilvl"
 L.GEAR_WARNING_WEAPON					= "Warning: Check if your weapon is correctly equipped."
-L.GEAR_FISHING_POLE						= "Fishing Pole"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL			= "Speed Kill"
 

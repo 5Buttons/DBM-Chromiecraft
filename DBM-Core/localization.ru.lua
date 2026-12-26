@@ -298,7 +298,6 @@ L.ANNOUNCE_PULL_TARGET				= "Атакуем %s через %d сек. (отпра
 L.ANNOUNCE_PULL_NOW_TARGET			= "Атакуем %s!"
 L.GEAR_WARNING						= "Внимание: Проверка экипировки. Уровень надетых предметов на %d ниже, чем максимальный"
 L.GEAR_WARNING_WEAPON				= "Внимание: Проверьте, надето ли у Вас корректное оружие."
-L.GEAR_FISHING_POLE					= "Удочка"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL		= "Быстрое убийство"
 

@@ -293,7 +293,6 @@ L.ANNOUNCE_PULL_TARGET					= "Pull de %s dans %d sec. (Envoyé par %s)"
 L.ANNOUNCE_PULL_NOW_TARGET				= "Pull de %s maintenant !"
 L.GEAR_WARNING							= "Attention : Vérifiez votre équipement. Votre ilvl équipé est %d plus bas que l'ilvl de votre sac."
 L.GEAR_WARNING_WEAPON					= "Attention : Vérifiez si votre arme est correctement équipée."
-L.GEAR_FISHING_POLE						= "Canne à pêche"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL			= "Kill rapide"
 

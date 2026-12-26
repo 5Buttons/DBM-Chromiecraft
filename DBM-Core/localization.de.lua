@@ -263,7 +263,6 @@ L.ANNOUNCE_PULL_TARGET		= "Pulle %s in %d Sekunden. (gesendet von: %s)"
 L.ANNOUNCE_PULL_NOW_TARGET	= "Pulle %s jetzt!"
 L.GEAR_WARNING				= "Warnung: Prüfe deine Ausrüstung. Deine angelegte Gegenstandsstufe ist um %d niedriger als die in deinen Taschen."
 L.GEAR_WARNING_WEAPON		= "Warnung: Prüfe ob du deine Waffe korrekt angelegt hast."
-L.GEAR_FISHING_POLE			= "Angelrute"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL = "Zeit für Erfolg"
 

@@ -285,7 +285,6 @@ L.ANNOUNCE_PULL_TARGET		= "%s|1을;를; %d초 후 풀링합니다. (%s|1이;가;
 L.ANNOUNCE_PULL_NOW_TARGET	= "%s 풀링 시작!"
 L.GEAR_WARNING				= "경고: 장비를 확인하세요. 착용 아이템 레벨이 보유 아이템 레벨보다 %d 낮습니다."
 L.GEAR_WARNING_WEAPON		= "경고: 주 장비가 제대로 장착되어 있는지 확인하세요."
-L.GEAR_FISHING_POLE			= "낚싯대"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL = "업적"--BATTLE_PET_SOURCE_6
 

@@ -3690,7 +3690,7 @@ do
 				local fishingPole = false
 				if weapon then
 					local _, _, _, _, _, _, type = GetItemInfo(weapon)
-					if type and type == L.GEAR_FISHING_POLE then
+					if type and type == select(17, GetAuctionItemSubClasses(1)) then -- Fishing Poles
 						fishingPole = true
 					end
 				end

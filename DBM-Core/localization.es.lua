@@ -285,7 +285,6 @@ L.ANNOUNCE_PULL_TARGET		= "Llamando a %s en %d s (iniciado por %s)"
 L.ANNOUNCE_PULL_NOW_TARGET	= "¡Llamando a %s!"
 L.GEAR_WARNING				= "Aviso: Comprobación de equipo. Tu nivel de objeto equipado es %d menor que tu nivel de objeto de inventario."
 L.GEAR_WARNING_WEAPON		= "Aviso: Comprueba que tu arma esté equipada."
-L.GEAR_FISHING_POLE			= "Caña de pescar"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL = "Logro"
 

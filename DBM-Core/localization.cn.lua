@@ -286,7 +286,6 @@ L.ANNOUNCE_PULL_TARGET		= "%2$d秒后开搞%1$s!（由 %3$s 发送）"
 L.ANNOUNCE_PULL_NOW_TARGET	= "开搞 %s！"
 L.GEAR_WARNING				= "警告：请检查你的装备。你当前的装备装等比背包装等低了 %d 点"
 L.GEAR_WARNING_WEAPON		= "警告：请检查你的武器并确保已被正确装备"
-L.GEAR_FISHING_POLE			= "钓鱼竿"
 
 L.ACHIEVEMENT_TIMER_SPEED_KILL = "成就：限时击杀"
 
