@@ -1,12 +1,13 @@
 local mod	= DBM:NewMod("Malacrass", "DBM-ZulAman")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(24239)
 mod:SetEncounterID(1193)
 mod:SetZone()
 
 mod:RegisterCombat("yell", L.YellPull)
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 43548 43451 43575 41372",

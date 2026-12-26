@@ -3,10 +3,11 @@ local L		= mod:GetLocalizedStrings()
 
 local sformat = string.format
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36626)
 mod:SetEncounterID(849)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 mod:SetUsedIcons(1, 2, 3)
 mod:SetHotfixNoticeRev(20230627000000)
 mod:SetMinSyncRevision(20230627000000)

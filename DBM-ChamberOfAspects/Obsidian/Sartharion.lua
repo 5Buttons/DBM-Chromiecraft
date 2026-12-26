@@ -3,11 +3,12 @@ local L		= mod:GetLocalizedStrings()
 
 mod.statTypes = "normal,normal25"
 
-mod:SetRevision("20261130120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(28860)
 mod:SetEncounterID(742)
 
 mod:RegisterCombat("yell", L.YellSarthPull)
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 56908 58956",

@@ -4,13 +4,14 @@ local L		= mod:GetLocalizedStrings()
 local CancelUnitBuff, GetSpellInfo = CancelUnitBuff, GetSpellInfo
 local UnitGUID = UnitGUID
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36855)
 mod:SetEncounterID(846)
 mod:SetUsedIcons(1, 2, 3, 7, 8)
 mod:SetMinSyncRevision(20220905000000)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 71420 72007 72501 72502 70900 70901 71236 72495 72496 72497 70903 72498 72499 72500",

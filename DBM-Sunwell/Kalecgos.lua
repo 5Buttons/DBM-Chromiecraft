@@ -2,10 +2,11 @@ local mod	= DBM:NewMod("Kal", "DBM-Sunwell")
 local Kal	= DBM:GetModByName("Kal")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20250915182700") --based on cafe&yars_20250329v12
+mod:SetRevision("20261226040000") --based on cafe&yars_20250329v12
 mod:SetCreatureID(24850)
 mod:SetEncounterID(724)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEvents(
 	"INSTANCE_ENCOUNTER_ENGAGE_UNIT"
@@ -38,7 +39,6 @@ local timerExhausted	= mod:NewBuffActiveTimer(60, 44867, nil, nil, nil, 6)
 local timerCurse		= mod:NewTargetTimer(30, 45032, nil, nil, nil, 3) --new curse timer to keep track of curses 20250321
 
 mod:AddRangeFrameOption("11")
-mod:AddBoolOption("ShowRespawn", true)
 mod:AddBoolOption("ShowFrame", true)
 mod:AddBoolOption("InfoFrame", true)
 mod:AddBoolOption("FrameLocked", false)
@@ -106,10 +106,7 @@ function mod:OnCombatStart(delay)
 	timerNextPortal:Start(13 - delay, 1)
 end
 
-function mod:OnCombatEnd(wipe, isSecondRun)
-	if wipe and not isSecondRun and self.Options.ShowRespawn then
-		DBT:CreateBar(14, DBM_CORE_L.TIMER_RESPAWN:format(L.name), "Interface\\Icons\\Spell_Holy_BorrowedTime")
-	end
+function mod:OnCombatEnd()
 	Kal:DestroyFrame()
 	DBM.RangeCheck:Hide()
 	DBM.InfoFrame:Hide()

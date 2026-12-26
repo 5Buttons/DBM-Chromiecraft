@@ -1,11 +1,12 @@
 local mod	= DBM:NewMod("Krikthir", "DBM-Party-WotLK", 2)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(28684)
 mod:SetEncounterID(216)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 52592 59368",

@@ -4,7 +4,7 @@ local L		= mod:GetLocalizedStrings()
 local UnitGUID, UnitName, GetSpellInfo = UnitGUID, UnitName, GetSpellInfo
 local UnitInRange, UnitIsUnit, UnitInVehicle, IsInRaid = UnitInRange, UnitIsUnit, UnitInVehicle, DBM.IsInRaid
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36597)
 mod:SetEncounterID(856)
 mod:SetUsedIcons(1, 2, 3, 4, 5, 6, 7)
@@ -12,6 +12,7 @@ mod:SetHotfixNoticeRev(20250414000000)
 mod:SetMinSyncRevision(20220921000000)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEvents(
 	"CHAT_MSG_MONSTER_YELL"

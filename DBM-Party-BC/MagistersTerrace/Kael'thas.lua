@@ -3,12 +3,13 @@ local L = mod:GetLocalizedStrings()
 
 mod.statTypes = "normal,heroic,mythic"
 
-mod:SetRevision("20261205120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(24664)
 mod:SetEncounterID(1894)
 
 mod:SetModelID(22906)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 36819 44224",

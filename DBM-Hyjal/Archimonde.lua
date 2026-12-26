@@ -1,13 +1,14 @@
 local mod	= DBM:NewMod("Archimonde", "DBM-Hyjal")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20220518110528")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(17968)
 mod:SetEncounterID(622)
 mod:SetZone()
 mod:SetUsedIcons(8)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 300
 
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 31972",
@@ -28,8 +29,6 @@ local timerNextFear		= mod:NewNextTimer(42, 31970, nil, nil, nil, 2)
 local timerNextDoomfire		= mod:NewNextTimer(8, 31943, nil, nil, nil, 2)
 
 local berserkTimer		= mod:NewBerserkTimer(600)
-
-mod:AddBoolOption("ShowRespawn", true)
 
 mod:AddSetIconOption("BurstIcon", 32014, true, false, {8})
 
@@ -61,13 +60,6 @@ function mod:OnCombatStart(delay)
 	timerNextDoomfire:Start(-delay)
 
 	timerNextDoomfire:UpdateName("Doomfire CD")
-end
-
-function mod:OnCombatEnd(wipe, isSecondRun)
-
-	if wipe and not isSecondRun and self.Options.ShowRespawn then
-		DBT:CreateBar(293, DBM_CORE_L.TIMER_RESPAWN:format(L.name), "Interface\\Icons\\Spell_Holy_BorrowedTime")
-	end
 end
 
 function mod:SPELL_AURA_APPLIED(args)

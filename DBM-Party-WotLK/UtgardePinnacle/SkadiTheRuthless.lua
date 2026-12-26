@@ -3,12 +3,13 @@ local L		= mod:GetLocalizedStrings()
 
 mod.statTypes = "normal,heroic,mythic"
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(26693)
 mod:SetEncounterID(581)
 mod:SetMinSyncRevision(3108)
 
 mod:RegisterCombat("yell", L.Phase2)
+mod.respawnTime = 20
 
 mod:RegisterEvents(
 	"CHAT_MSG_MONSTER_YELL"

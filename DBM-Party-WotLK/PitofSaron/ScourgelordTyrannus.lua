@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("ScourgelordTyrannus", "DBM-Party-WotLK", 15)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36658, 36661)
 mod:SetEncounterID(837)
 mod:SetUsedIcons(8)
@@ -11,6 +11,7 @@ mod:SetMinSyncRevision(20220809000000)
 -- mod:RegisterCombat("yell", L.CombatStart)
 -- mod:RegisterKill("yell", L.YellCombatEnd)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 -- mod:SetMinCombatTime(40)
 
 mod:RegisterEvents(

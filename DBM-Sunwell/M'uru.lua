@@ -1,10 +1,11 @@
 local mod	= DBM:NewMod("Muru", "DBM-Sunwell")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261226031500") --based on 20220518110528_cafe20250418v24_public
+mod:SetRevision("20261226040000") --based on 20220518110528_cafe20250418v24_public
 mod:SetCreatureID(25741, 25840)--25741 Muru, 25840 Entropius
 mod:SetEncounterID(728)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 mod:SetUsedIcons(7, 8)
 
 mod:RegisterEventsInCombat(

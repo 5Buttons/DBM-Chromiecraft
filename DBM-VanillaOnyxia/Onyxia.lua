@@ -1,10 +1,11 @@
 local mod	= DBM:NewMod("Onyxia-Vanilla", "DBM-VanillaOnyxia")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(10184)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 60
 
 --[[mod:RegisterEvents(
 	"CHAT_MSG_MONSTER_YELL"

@@ -1,11 +1,12 @@
 local mod	= DBM:NewMod("Auriaya", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20260525220131")
+mod:SetRevision("20261226040000")
 
 mod:SetCreatureID(33515)
 mod:SetEncounterID(750)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 64678 64389 64386 64688 64422",

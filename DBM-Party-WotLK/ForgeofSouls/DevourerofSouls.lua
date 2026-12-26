@@ -1,11 +1,12 @@
 local mod	= DBM:NewMod("DevourerofSouls", "DBM-Party-WotLK", 14)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20250929220131")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36502)
 mod:SetEncounterID(831)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 68982 70322 68820 68939 68899 70324",

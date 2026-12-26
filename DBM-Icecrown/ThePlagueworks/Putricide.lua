@@ -3,7 +3,7 @@ local L		= mod:GetLocalizedStrings()
 
 local select = select
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36678)
 mod:SetEncounterID(851)
 mod:SetUsedIcons(1, 2, 3, 4)
@@ -11,6 +11,7 @@ mod:SetHotfixNoticeRev(20240611000000)
 mod:SetMinSyncRevision(20220908000000)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 70351 71966 71967 71968 71617 72851 72852 71621 72850 70672 72455 72832 72833 73121 73122 73120 71893",

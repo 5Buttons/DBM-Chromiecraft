@@ -1,11 +1,12 @@
 local mod	= DBM:NewMod("Razorscale", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(33186)
 mod:SetEncounterID(746)
 
 mod:RegisterCombat("combat_yell", L.YellAir)
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 63317 64021 63236",

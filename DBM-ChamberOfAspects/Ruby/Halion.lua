@@ -1,13 +1,14 @@
 local mod	= DBM:NewMod("Halion", "DBM-ChamberOfAspects", 2)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(39863)--40142 (twilight form)
 mod:SetEncounterID(887)
 mod:SetUsedIcons(7, 3)
 mod:SetMinSyncRevision(4358) -- try to preserve this as much as possible to receive old DBM comms
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 --mod:RegisterKill("yell", L.Kill)
 
 mod:RegisterEventsInCombat(

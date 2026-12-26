@@ -1,12 +1,13 @@
 local mod	= DBM:NewMod("Ossirian", "DBM-AQ20", 1)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261205120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(15339)
 mod:SetEncounterID(723)
 
 mod:SetModelID(15339)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 25176 25189 25177 25178 25180 25181 25183",

@@ -1,11 +1,12 @@
 local mod	= DBM:NewMod("Felmyst", "DBM-Sunwell")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261105120000") --based on cafe&yars20250416v25
+mod:SetRevision("20261226040000") --based on cafe&yars20250416v25
 mod:SetCreatureID(25038)
 mod:SetUsedIcons(8, 7)
 mod:SetEncounterID(726)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 45866 45402",

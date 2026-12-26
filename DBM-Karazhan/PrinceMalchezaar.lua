@@ -1,12 +1,13 @@
 local mod	= DBM:NewMod("Prince", "DBM-Karazhan")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261130120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(15690)
 mod:SetEncounterID(661)
 
 mod:SetModelID(19274)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 30852",

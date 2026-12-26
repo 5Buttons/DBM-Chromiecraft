@@ -1,12 +1,13 @@
 local mod	= DBM:NewMod("Kologarn", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261029213519")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(32930)
 mod:SetEncounterID(749)
 mod:SetUsedIcons(5, 6, 7, 8)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_SUCCESS 62166 63981",

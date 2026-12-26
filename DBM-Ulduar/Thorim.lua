@@ -1,13 +1,14 @@
 local mod	= DBM:NewMod("Thorim", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261222120000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(32865)
 mod:SetEncounterID(752)
 mod:SetUsedIcons(7)
 mod:SetHotfixNoticeRev(20260927000000)
 
 mod:RegisterCombat("yell", L.YellPhase1) -- [2023-09-24]@[21:34:20]: do not use combat_yell, for some reason on Warmane, PRD triggered combat start on arena adds engage
+mod.respawnTime = 20
 mod:RegisterKill("yell", L.YellKill)
 
 mod:RegisterEventsInCombat(

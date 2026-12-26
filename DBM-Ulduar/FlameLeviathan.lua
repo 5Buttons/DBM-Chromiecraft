@@ -1,12 +1,13 @@
 local mod	= DBM:NewMod("FlameLeviathan", "DBM-Ulduar")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261011200000")
+mod:SetRevision("20261226040000")
 
 mod:SetCreatureID(33113)
 mod:SetEncounterID(744)
 
 mod:RegisterCombat("yell", L.YellPull)
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 62396 62475 62374 62297 64482",

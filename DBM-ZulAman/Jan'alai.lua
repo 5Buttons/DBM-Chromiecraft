@@ -1,13 +1,14 @@
 local mod	= DBM:NewMod("Janalai", "DBM-ZulAman")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20250105230600")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(23578)
 mod:SetEncounterID(1191)
 mod:SetZone()
 mod:SetUsedIcons(1)
 
 mod:RegisterCombat("combat_yell", L.YellPull)
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 43140",

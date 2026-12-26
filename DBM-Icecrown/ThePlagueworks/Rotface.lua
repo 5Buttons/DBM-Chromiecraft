@@ -1,11 +1,12 @@
 local mod	= DBM:NewMod("Rotface", "DBM-Icecrown", 2)
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261226023341")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(36627)
 mod:SetEncounterID(850)
 mod:SetUsedIcons(1, 2)
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 69508 69774 69839",

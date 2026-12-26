@@ -1,12 +1,13 @@
 local mod	= DBM:NewMod("Emalon", "DBM-VoA")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261003220131")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(33993)
 mod:SetEncounterID(774)
 mod:SetUsedIcons(8)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_CAST_START 64216 65279",

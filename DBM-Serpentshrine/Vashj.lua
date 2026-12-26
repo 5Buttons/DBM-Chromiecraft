@@ -1,7 +1,7 @@
 local mod	= DBM:NewMod("Vashj", "DBM-Serpentshrine")
 local L		= mod:GetLocalizedStrings()
 
-mod:SetRevision("20261030180000")
+mod:SetRevision("20261226040000")
 mod:SetCreatureID(21212)
 mod:SetEncounterID(628)
 --mod:SetModelID(20748)
@@ -10,6 +10,7 @@ mod:SetHotfixNoticeRev(20210919000000)
 mod:SetMinSyncRevision(20210919000000)
 
 mod:RegisterCombat("combat")
+mod.respawnTime = 20
 
 mod:RegisterEventsInCombat(
 	"SPELL_AURA_APPLIED 38280 38575",
