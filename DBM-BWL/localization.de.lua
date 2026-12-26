@@ -76,33 +76,6 @@ L:SetGeneralLocalization({
 	name = "Flammenmaul"
 })
 
------------------------
---  Vulnerabilities  --
------------------------
--- Chromaggus, Death Talon Overseer and Death Talon Wyrmguard
-L = DBM:GetModLocalization("TalonGuards")
-
-L:SetGeneralLocalization({
-	name = "Todeskrallenwache"
-})
-
-L:SetWarningLocalization({
-	WarnVulnerable = "%sverwundbarkeit"
-})
-
-L:SetOptionLocalization({
-	WarnVulnerable = "Zeige Warnung für Zauberverwundbarkeit"
-})
-
-L:SetMiscLocalization({
-	Fire = "Feuer",
-	Nature = "Natur",
-	Frost = "Frost",
-	Shadow = "Schatten",
-	Arcane = "Arkan",
-	Holy = "Heilig"
-})
-
 ------------------
 --  Chromaggus  --
 ------------------
@@ -184,4 +157,26 @@ L:SetMiscLocalization({
 	YellHunter	= "Jäger und ihre lästigen Knallbüchsen!",
 	YellMage	= "Auch Magier? Ihr solltet vorsichtiger sein, wenn Ihr mit Magie spielt...",
 	YellDK		= "Todesritter... kommt hierher!"
+})
+
+-----------------
+--  BWL Trash  --
+-----------------
+L = DBM:GetModLocalization("BWLTrash")
+
+L:SetWarningLocalization({
+	WarnVulnerable = "%sverwundbarkeit"
+})
+
+L:SetOptionLocalization({
+	WarnVulnerable = "Zeige Warnung für Zauberverwundbarkeit"
+})
+
+L:SetMiscLocalization({
+	Fire = "Feuer",
+	Nature = "Natur",
+	Frost = "Frost",
+	Shadow = "Schatten",
+	Arcane = "Arkan",
+	Holy = "Heilig"
 })

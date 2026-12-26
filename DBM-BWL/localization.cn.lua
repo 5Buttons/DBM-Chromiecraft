@@ -79,33 +79,6 @@ L:SetGeneralLocalization({
 	name = "弗莱格尔"
 })
 
------------------------
---  Vulnerabilities  --
------------------------
--- Chromaggus, Death Talon Overseer and Death Talon Wyrmguard
-L = DBM:GetModLocalization("TalonGuards")
-
-L:SetGeneralLocalization({
-	name = "龙人护卫"
-})
-
-L:SetWarningLocalization({
-	WarnVulnerable		= "%s易伤"
-})
-
-L:SetOptionLocalization({
-	WarnVulnerable		= "为法术易伤显示提示"
-})
-
-L:SetMiscLocalization({
-	Fire		= "火焰",
-	Nature		= "自然",
-	Frost		= "冰霜",
-	Shadow		= "暗影",
-	Arcane		= "奥术",
-	Holy		= "神圣"
-})
-
 ------------------
 --  Chromaggus  --
 ------------------
@@ -187,4 +160,30 @@ L:SetMiscLocalization({
 	YellHunter	= "猎人们，还有你们那些讨厌的玩具枪！",
 	YellMage	= "你们也是法师？小心别玩火自焚……",
 	YellDK		= "死亡骑士们……到这儿来！"
+})
+
+-----------------
+--  BWL Trash  --
+-----------------
+L = DBM:GetModLocalization("BWLTrash")
+
+L:SetGeneralLocalization({
+	name = "黑翼之巢小怪"
+})
+
+L:SetWarningLocalization({
+	WarnVulnerable		= "%s易伤"
+})
+
+L:SetOptionLocalization({
+	WarnVulnerable		= "为法术易伤显示提示"
+})
+
+L:SetMiscLocalization({
+	Fire		= "火焰",
+	Nature		= "自然",
+	Frost		= "冰霜",
+	Shadow		= "暗影",
+	Arcane		= "奥术",
+	Holy		= "神圣"
 })

@@ -76,33 +76,6 @@ L:SetGeneralLocalization({
 	name = "플레임고르"
 })
 
------------------------
---  Vulnerabilities  --
------------------------
--- Chromaggus, Death Talon Overseer and Death Talon Wyrmguard
-L = DBM:GetModLocalization("TalonGuards")
-
-L:SetGeneralLocalization({
-	name = "죽음의발톱 수호병"
-})
-
-L:SetWarningLocalization({
-	WarnVulnerable		= "%s 약화"
-})
-
-L:SetOptionLocalization({
-	WarnVulnerable		= "주문 속성 약화 경고 보기"
-})
-
-L:SetMiscLocalization({
-	Fire		= "화염",
-	Nature		= "자연",
-	Frost		= "냉기",
-	Shadow		= "암흑",
-	Arcane		= "비전",
-	Holy		= "신성"
-})
-
 ------------------
 --  Chromaggus  --
 ------------------
@@ -183,4 +156,30 @@ L:SetMiscLocalization({
 	YellHunter		= "사냥꾼 놈에다 그 장난감 같은 총이라니, 정말 거슬리는구나!",
 	YellMage		= "네가 마법사냐? 마법을 가지고 장난칠 상대를 고를 때는 좀 더 신중했어야지...",
 	YellDK			= "죽음의 기사여... 당장 이리 와라!"
+})
+
+-----------------
+--  BWL Trash  --
+-----------------
+L = DBM:GetModLocalization("BWLTrash")
+
+L:SetGeneralLocalization({
+	name = "검은날개 둥지 일반몹"
+})
+
+L:SetWarningLocalization({
+	WarnVulnerable		= "%s 약화"
+})
+
+L:SetOptionLocalization({
+	WarnVulnerable		= "주문 속성 약화 알림 보기"
+})
+
+L:SetMiscLocalization({
+	Fire		= "화염",
+	Nature		= "자연",
+	Frost		= "냉기",
+	Shadow		= "암흑",
+	Arcane		= "비전",
+	Holy		= "신성"
 })
